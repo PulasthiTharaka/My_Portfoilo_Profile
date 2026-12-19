@@ -1,0 +1,78 @@
+.theme-switcher {
+  position: relative;
+}
+
+.theme-switcher__menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 50;
+  width: 250px;
+  padding: 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-solid);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.98);
+  transform-origin: top right;
+  transition: opacity 0.2s ease, transform 0.25s var(--ease), visibility 0.2s;
+}
+
+.theme-switcher__menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.theme-switcher__title {
+  padding: 4px 10px 8px;
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.theme-switcher__option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 10px;
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: left;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.theme-switcher__option:hover,
+.theme-switcher__option.is-active {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.theme-switcher__swatch {
+  display: flex;
+  flex-shrink: 0;
+  overflow: hidden;
+  width: 30px;
+  height: 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+}
+
+.theme-switcher__swatch span {
+  flex: 1;
+}
+
+.theme-switcher__label {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.theme-switcher__check {
+  color: var(--accent);
+}

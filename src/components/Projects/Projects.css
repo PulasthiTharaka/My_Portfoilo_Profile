@@ -1,0 +1,229 @@
+.projects__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 24px;
+}
+
+.projects__item {
+  grid-column: span 2;
+  display: flex;
+}
+
+.projects__item--featured {
+  grid-column: span 3;
+}
+
+/* ---------- Card ---------- */
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+}
+
+.project-card__cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.project-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease);
+}
+
+.project-card:hover .project-card__img {
+  transform: scale(1.05);
+}
+
+.project-card__art {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 90% at 15% 10%, rgba(var(--accent-rgb), 0.35), transparent 60%),
+    radial-gradient(60% 80% at 90% 100%, color-mix(in srgb, var(--accent-2) 30%, transparent), transparent 60%),
+    var(--bg-2);
+}
+
+.project-card__art::before {
+  /* subtle concentric rings */
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: repeating-radial-gradient(circle at 50% 50%, transparent 0 38px, var(--border) 38px 39px);
+  opacity: 0.7;
+  transition: transform 1.2s var(--ease);
+}
+
+.project-card:hover .project-card__art::before {
+  transform: scale(1.12);
+}
+
+.project-card__art-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border: 1px solid rgba(var(--accent-rgb), 0.45);
+  border-radius: 20px;
+  background: var(--nav-bg);
+  color: var(--accent);
+  box-shadow: 0 12px 40px -12px rgba(var(--accent-rgb), 0.7);
+}
+
+.project-card__art-label {
+  position: relative;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.project-card__badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.project-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 24px 24px 26px;
+}
+
+.project-card__subtitle {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.project-card__title {
+  margin-top: 8px;
+  font-size: 1.2rem;
+}
+
+.project-card--featured .project-card__title {
+  font-size: 1.35rem;
+}
+
+.project-card__summary {
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: 14.5px;
+}
+
+.project-card__points {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.project-card__points li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.project-card__points li::before {
+  content: '';
+  position: absolute;
+  top: 0.65em;
+  left: 2px;
+  width: 8px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.project-card__stats {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.project-card__stat {
+  display: flex;
+  flex: 1;
+  flex-direction: column-reverse;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.project-card__stat dd {
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.project-card__stat dt {
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.project-card__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.project-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+@media (max-width: 1024px) {
+  .projects__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .projects__item,
+  .projects__item--featured {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 680px) {
+  .projects__grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .project-card__body {
+    padding: 20px;
+  }
+}

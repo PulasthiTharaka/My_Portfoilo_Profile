@@ -1,70 +1,127 @@
-# Getting Started with Create React App
+# Pulasthi Gunasekara · Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Personal portfolio of **Pulasthi Gunasekara**, Senior Software Engineer at Ceylon Biscuits Limited (CBL Group), Sri Lanka.
 
-## Available Scripts
+**Live site:** https://portfolio-9b9f7.web.app/
 
-In the project directory, you can run:
+A single-page React site: hero, about, experience timeline, featured projects, skills, a live GitHub repository browser, education, references and a working contact form. It has five colour themes, scroll animations, and works on phones, tablets and desktops.
 
-### `yarn start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Features
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+- **Five colour themes:** Crimson Obsidian (default), Cyber Slate, Emerald Dark, Aurora Violet and Minimal Light. The choice is saved in `localStorage`, follows you across open tabs, and is applied before first paint so the page never flashes the wrong colours. First-time visitors whose system is set to light mode get Minimal Light.
+- **Sticky glass navbar** that highlights the section you are reading, plus a full-screen mobile menu.
+- **Hero** with a typing animation of roles, and *View Projects / Download CV / Contact Me* buttons.
+- **Experience timeline**, **project cards with category filters**, **grouped skill badges**, **education cards**.
+- **Live GitHub section:** loads public repositories from the GitHub API, with search, language filters and sorting (recently updated / most stars). Responses are cached in `localStorage` for 30 minutes. If GitHub is unreachable or rate-limited, it falls back to the last cache, then to a bundled snapshot, so the section never looks broken.
+- **References:** contact details are hidden behind a "Show contact details" button (configurable).
+- **Contact form** (EmailJS): validation, loading state, success and error messages, spam honeypot, and the form only clears on success. If EmailJS isn't configured, the button opens the visitor's email app with the message filled in. There's also a copy-email button and a plain `mailto:` link.
+- **Downloadable CV** served from `public/cv/`.
+- Accessibility: semantic landmarks, skip link, alt text, labelled icon links, keyboard-friendly menus, visible focus rings, and respect for "reduce motion".
+- SEO: meta description, Open Graph and Twitter cards with a generated share image, JSON-LD `Person` data, and a web app manifest.
 
-### `yarn test`
+## Tech stack
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Area | Choice |
+|---|---|
+| UI | React 19 (function components and hooks), plain JavaScript + JSX |
+| Build | Vite 8 |
+| Styling | Hand-written CSS, one file per component, CSS custom properties for themes |
+| Fonts | Poppins + JetBrains Mono (Google Fonts) |
+| Email | `@emailjs/browser` |
+| Images | `sharp` (dev-only script for resizing and compressing) |
+| Lint | ESLint 10 with the React Hooks rules |
+| Hosting | Firebase Hosting |
 
-### `yarn build`
+## Folder structure
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```
+my-cv/
+├── index.html                 # SEO tags, fonts, theme-before-paint script
+├── vite.config.js
+├── eslint.config.js
+├── firebase.json / .firebaserc
+├── .env.example               # EmailJS variable names (copy to .env)
+├── public/
+│   ├── cv/Pulasthi-Gunasekara-CV.pdf
+│   ├── favicon.svg, icon-192.png, icon-512.png, apple-touch-icon.png
+│   ├── og-image.jpg           # social share image
+│   ├── manifest.webmanifest
+│   └── robots.txt
+├── scripts/
+│   ├── optimize-images.mjs    # photos -> src/assets/profile, icons, share image
+│   └── fetch-github-snapshot.mjs
+└── src/
+    ├── main.jsx, App.jsx
+    ├── styles/                # themes.css (colour variables), global.css (reset, buttons, cards...)
+    ├── data/                  # ALL content lives here
+    │   ├── profile.js         # name, title, contacts, about, social links
+    │   ├── navigation.js      # menu items (desktop + mobile)
+    │   ├── experience.js, projects.js, skills.js, education.js, references.js
+    │   ├── themes.js
+    │   └── githubSnapshot.json
+    ├── hooks/                 # useTheme, useTypewriter, useActiveSection, useScrolled, useGithubRepos
+    ├── assets/                # profile photos, project screenshots
+    └── components/            # one folder per component: Component.jsx + Component.css
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Editing content
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Everything shown on the page comes from `src/data/`. To add a project, add an object to `projects.js`. To change your title or links, edit `profile.js`. You never need to touch the components for content changes.
 
-### `yarn eject`
+To show referees' phone numbers and emails straight away, set `showContactsByDefault: true` in `references.js`. To hide them completely ("available on request"), set it to `null`.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## Getting started
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Requires Node.js 20+.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+```powershell
+npm install
+copy .env.example .env    # then fill in the EmailJS values
+npm run dev               # http://localhost:5173
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+### Scripts
 
-## Learn More
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Run ESLint |
+| `npm run snapshot` | Refresh the bundled GitHub fallback (`src/data/githubSnapshot.json`) |
+| `npm run images -- "<photo folder>"` | Re-generate optimized photos, icons and the share image |
+| `npm run deploy` | Build and deploy to Firebase Hosting |
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Contact form (EmailJS) setup
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+1. Sign in at [emailjs.com](https://dashboard.emailjs.com) and open your email service and template.
+2. Copy `.env.example` to `.env` and fill in:
 
-### Code Splitting
+   ```
+   VITE_EMAILJS_SERVICE_ID=your_service_id
+   VITE_EMAILJS_TEMPLATE_ID=your_template_id
+   VITE_EMAILJS_PUBLIC_KEY=your_public_key
+   ```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+3. The template receives these variables: `name`, `from_name`, `email`, `reply_to`, `subject`, `message`.
+4. Rebuild. Vite bakes `VITE_*` values into the bundle at build time, so a build made without `.env` shows the email-app fallback instead.
 
-### Analyzing the Bundle Size
+The EmailJS public key is meant to be public (it's visible in the browser either way). To stop others using it, add your site's domain to the allow-list in the EmailJS dashboard (Account → Security).
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Deploying to Firebase Hosting
 
-### Making a Progressive Web App
+The project is linked to the Firebase project `portfolio-9b9f7` (see `.firebaserc`), and `firebase.json` serves the `dist/` folder.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```powershell
+npm install -g firebase-tools   # once
+firebase login                  # once
+npm run deploy                  # = npm run build && firebase deploy --only hosting
+```
 
-### Advanced Configuration
+The site is then live at https://portfolio-9b9f7.web.app/.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## License
 
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `yarn build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+© Pulasthi Gunasekara. All rights reserved. The code structure may be used for reference; the personal content, photos and CV may not be reused.

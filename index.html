@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="crimson">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pulasthi Gunasekara · Senior Software Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Pulasthi Gunasekara, Senior Software Engineer at CBL Group, Sri Lanka. Enterprise applications, APIs, SQL databases and mobile apps."
+    />
+    <meta name="author" content="Pulasthi Gunasekara" />
+    <meta
+      name="keywords"
+      content="Pulasthi Gunasekara, Senior Software Engineer, Sri Lanka, Laravel, NestJS, React, React Native, PostgreSQL, MSSQL, portfolio"
+    />
+    <meta name="theme-color" content="#08080c" />
+    <link rel="canonical" href="https://portfolio-9b9f7.web.app/" />
+
+    <!-- Open Graph / social sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://portfolio-9b9f7.web.app/" />
+    <meta property="og:title" content="Pulasthi Gunasekara · Senior Software Engineer" />
+    <meta
+      property="og:description"
+      content="Enterprise applications, APIs, SQL databases and mobile apps. Experience, projects and contact details."
+    />
+    <meta property="og:image" content="https://portfolio-9b9f7.web.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pulasthi Gunasekara · Senior Software Engineer" />
+    <meta name="twitter:image" content="https://portfolio-9b9f7.web.app/og-image.jpg" />
+
+    <!-- Icons / PWA -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Apply the saved theme before first paint, so the page never flashes the wrong colours. -->
+    <script>
+      (function () {
+        var themes = ['crimson', 'cyber', 'emerald', 'aurora', 'light'];
+        var theme = 'crimson';
+        try {
+          var saved = localStorage.getItem('pg-theme');
+          if (themes.indexOf(saved) !== -1) theme = saved;
+          else if (window.matchMedia('(prefers-color-scheme: light)').matches) theme = 'light';
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Pulasthi Gunasekara",
+        "jobTitle": "Senior Software Engineer",
+        "worksFor": { "@type": "Organization", "name": "Ceylon Biscuits Limited (CBL Group)" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Matara", "addressCountry": "LK" },
+        "url": "https://portfolio-9b9f7.web.app/",
+        "sameAs": [
+          "https://github.com/PulasthiTharaka",
+          "https://www.linkedin.com/in/pulasthi-tharaka-2a44581a7",
+          "https://medium.com/@pulasthith99"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <noscript>This site needs JavaScript. You can still download the CV at /cv/Pulasthi-Gunasekara-CV.pdf</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

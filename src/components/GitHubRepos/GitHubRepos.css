@@ -1,0 +1,254 @@
+.github__toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.github__search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-dim);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.github__search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.15);
+}
+
+.github__search input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  border: none;
+  background: none;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.github__search input:focus {
+  outline: none;
+}
+
+.github__sort select {
+  height: 50px;
+  padding: 0 40px 0 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-solid)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 16px center;
+  font-size: 14px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.github__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.github__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 24px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+.github__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-dim);
+}
+
+.github__dot--live {
+  background: #22c55e;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18);
+}
+
+.github__dot--cache {
+  background: #eab308;
+}
+
+.github__count {
+  margin-left: auto;
+}
+
+.github__refresh {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-muted);
+}
+
+.github__refresh:hover:not([disabled]) {
+  color: var(--accent);
+  border-color: rgba(var(--accent-rgb), 0.5);
+}
+
+.github__refresh .is-spinning {
+  animation: form-spin 0.9s linear infinite;
+}
+
+@keyframes form-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.github__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.github__item {
+  display: flex;
+}
+
+.github__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 24px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.github__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+/* ---------- Repo card ---------- */
+
+.repo-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 22px;
+  border-radius: var(--radius);
+}
+
+.repo-card__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.repo-card__icon {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.repo-card__name {
+  flex: 1;
+  min-width: 0;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.repo-card__name a:hover {
+  color: var(--accent);
+}
+
+.repo-card__desc {
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.repo-card__desc.is-empty {
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+.repo-card__topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.repo-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: auto;
+  padding-top: 18px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.repo-card__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.repo-card__lang-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.repo-card__links {
+  display: flex;
+  gap: 18px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.repo-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.repo-card__link:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 1024px) {
+  .github__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .github__toolbar {
+    flex-direction: column;
+  }
+  .github__sort select {
+    width: 100%;
+  }
+  .github__grid {
+    grid-template-columns: 1fr;
+  }
+  .github__count {
+    margin-left: 0;
+    width: 100%;
+  }
+}
