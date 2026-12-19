@@ -1,0 +1,163 @@
+import { useMemo, useState } from 'react';
+import { profile } from '../../data/profile';
+import useGithubRepos from '../../hooks/useGithubRepos';
+import SectionHeading from '../SectionHeading/SectionHeading';
+import Reveal from '../Reveal/Reveal';
+import Icon from '../Icon/Icon';
+import RepoCard from './RepoCard';
+import './GitHubRepos.css';
+
+const SOURCE_TEXT = {
+  live: 'Live from GitHub',
+  cache: 'From GitHub (cached)',
+  snapshot: 'Saved snapshot',
+};
+
+const timeAgo = (ts) => {
+  const mins = Math.round((Date.now() - ts) / 60000);
+  if (mins < 1) return 'just now';
+  if (mins < 60) return `${mins} min ago`;
+  const hours = Math.round(mins / 60);
+  if (hours < 24) return `${hours} h ago`;
+  return new Date(ts).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+};
+
+export default function GitHubRepos() {
+  const { repos, source, updatedAt, loading, refresh } = useGithubRepos(profile.githubUser);
+  const [query, setQuery] = useState('');
+  const [language, setLanguage] = useState('all');
+  const [sort, setSort] = useState('updated');
+
+  const languages = useMemo(() => {
+    const counts = new Map();
+    repos.forEach((r) => {
+      const lang = r.language ?? 'Other';
+      counts.set(lang, (counts.get(lang) ?? 0) + 1);
+    });
+    return [...counts.entries()].sort((a, b) => b[1] - a[1]);
+  }, [repos]);
+
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return repos
+      .filter((r) => language === 'all' || (r.language ?? 'Other') === language)
+      .filter(
+        (r) =>
+          !q ||
+          r.name.toLowerCase().includes(q) ||
+          (r.description ?? '').toLowerCase().includes(q) ||
+          r.topics.some((t) => t.includes(q)),
+      )
+      .sort((a, b) =>
+        sort === 'stars'
+          ? b.stargazers_count - a.stargazers_count || Date.parse(b.pushed_at) - Date.parse(a.pushed_at)
+          : Date.parse(b.pushed_at ?? b.updated_at) - Date.parse(a.pushed_at ?? a.updated_at),
+      );
+  }, [repos, query, language, sort]);
+
+  const activeLanguage = languages.some(([l]) => l === language) ? language : 'all';
+
+  return (
+    <section id="github" className="section github" aria-labelledby="github-title">
+      <div className="container">
+        <SectionHeading
+          id="github-title"
+          eyebrow="Open source"
+          title="GitHub repositories"
+          subtitle="Pulled live from my GitHub profile, so new repositories show up here automatically."
+        />
+
+        <Reveal className="github__toolbar">
+          <label className="github__search">
+            <Icon name="search" size={18} />
+            <span className="visually-hidden">Search repositories</span>
+            <input
+              type="search"
+              placeholder="Search repositories…"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </label>
+
+          <label className="github__sort">
+            <span className="visually-hidden">Sort repositories</span>
+            <select value={sort} onChange={(e) => setSort(e.target.value)}>
+              <option value="updated">Recently updated</option>
+              <option value="stars">Most stars</option>
+            </select>
+          </label>
+        </Reveal>
+
+        <Reveal className="github__chips" role="group" aria-label="Filter by language" delay={60}>
+          <button
+            type="button"
+            className={`chip ${activeLanguage === 'all' ? 'is-active' : ''}`}
+            aria-pressed={activeLanguage === 'all'}
+            onClick={() => setLanguage('all')}
+          >
+            All <span className="chip__count">{repos.length}</span>
+          </button>
+          {languages.map(([lang, count]) => (
+            <button
+              key={lang}
+              type="button"
+              className={`chip ${activeLanguage === lang ? 'is-active' : ''}`}
+              aria-pressed={activeLanguage === lang}
+              onClick={() => setLanguage(lang)}
+            >
+              {lang} <span className="chip__count">{count}</span>
+            </button>
+          ))}
+        </Reveal>
+
+        <div className="github__status" aria-live="polite">
+          <span className={`github__dot github__dot--${source}`} aria-hidden="true" />
+          {loading ? 'Checking GitHub for updates…' : `${SOURCE_TEXT[source]} · updated ${timeAgo(updatedAt)}`}
+          <span className="github__count">
+            {visible.length} of {repos.length} repositories
+          </span>
+          <button type="button" className="github__refresh" onClick={refresh} disabled={loading} aria-label="Refresh from GitHub">
+            <Icon name="refresh" size={15} className={loading ? 'is-spinning' : ''} />
+          </button>
+        </div>
+
+        {visible.length ? (
+          <ul className="github__grid">
+            {visible.map((repo, i) => (
+              <Reveal as="li" key={repo.id} delay={(i % 3) * 60} className="github__item">
+                <RepoCard repo={repo} />
+              </Reveal>
+            ))}
+          </ul>
+        ) : (
+          <div className="github__empty card">
+            <Icon name="search" size={26} />
+            <p>No repositories match your search.</p>
+            <button
+              type="button"
+              className="btn btn--ghost btn--sm"
+              onClick={() => {
+                setQuery('');
+                setLanguage('all');
+              }}
+            >
+              Clear filters
+            </button>
+          </div>
+        )}
+
+        <div className="github__more">
+          <a
+            href={`https://github.com/${profile.githubUser}?tab=repositories`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn--ghost"
+          >
+            <Icon name="github" size={18} />
+            View all on GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}

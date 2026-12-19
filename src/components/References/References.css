@@ -1,0 +1,120 @@
+.references {
+  padding-top: 96px;
+}
+
+.references__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 40px;
+}
+
+.references__head .section-heading {
+  margin-bottom: 0;
+}
+
+.references__note {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.references__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.references__item {
+  display: flex;
+}
+
+.ref-card {
+  width: 100%;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.ref-card__quote {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  color: rgba(var(--accent-rgb), 0.25);
+}
+
+.ref-card__person {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ref-card__avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.85), var(--accent-2));
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+.ref-card__name {
+  font-size: 1rem;
+}
+
+.ref-card__role {
+  margin-top: 2px;
+  color: var(--accent);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.ref-card__company {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.ref-card__contacts {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 13.5px;
+  animation: ref-in 0.35s var(--ease);
+}
+
+.ref-card__contacts li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+.ref-card__contacts a:hover {
+  color: var(--accent);
+}
+
+@keyframes ref-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .references__grid {
+    grid-template-columns: 1fr;
+    max-width: 640px;
+  }
+}
+
+@media (max-width: 480px) {
+  .references {
+    padding-top: 64px;
+  }
+}

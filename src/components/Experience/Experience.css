@@ -1,0 +1,145 @@
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 920px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 19px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--accent), var(--border) 60%, transparent);
+}
+
+.timeline__item {
+  position: relative;
+  padding-left: 64px;
+}
+
+.timeline__marker {
+  position: absolute;
+  top: 22px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--surface-solid);
+  color: var(--text-muted);
+}
+
+.timeline__marker.is-current {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 0 0 6px rgba(var(--accent-rgb), 0.15);
+}
+
+.timeline__card {
+  padding: 26px 28px;
+}
+
+.timeline__card--compact {
+  padding-block: 20px;
+}
+
+.timeline__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.timeline__role {
+  font-size: 1.2rem;
+}
+
+.timeline__company {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 14.5px;
+}
+
+.timeline__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.timeline__period {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.timeline__badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.14);
+  color: #22c55e;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.timeline__points {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.timeline__points li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.timeline__points li::before {
+  content: '';
+  position: absolute;
+  top: 0.7em;
+  left: 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+@media (max-width: 640px) {
+  .timeline::before {
+    left: 15px;
+  }
+  .timeline__item {
+    padding-left: 46px;
+  }
+  .timeline__marker {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+  .timeline__card {
+    padding: 20px;
+  }
+  .timeline__header {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .timeline__meta {
+    flex-direction: row;
+    align-items: center;
+  }
+}

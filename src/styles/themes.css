@@ -1,0 +1,115 @@
+/*
+ * Colour themes. Every component reads these variables, never raw colours.
+ * The active theme is set as <html data-theme="..."> (see useTheme.js and index.html).
+ */
+
+:root,
+[data-theme='crimson'] {
+  color-scheme: dark;
+  --bg: #08080c;
+  --bg-2: #0d0d13;
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-solid: #111118;
+  --surface-2: rgba(255, 255, 255, 0.065);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #f5f5f8;
+  --text-muted: #a9a9b8;
+  --text-dim: #71717f;
+  --accent: #f9004d;
+  --accent-2: #ff7a45;
+  --accent-rgb: 249, 0, 77;
+  --on-accent: #ffffff;
+  --nav-bg: rgba(8, 8, 12, 0.7);
+  --glow-1: rgba(249, 0, 77, 0.22);
+  --glow-2: rgba(255, 122, 69, 0.1);
+  --shadow: 0 18px 50px -20px rgba(0, 0, 0, 0.75);
+}
+
+[data-theme='cyber'] {
+  color-scheme: dark;
+  --bg: #060a14;
+  --bg-2: #0a1120;
+  --surface: rgba(148, 197, 255, 0.04);
+  --surface-solid: #0e1628;
+  --surface-2: rgba(148, 197, 255, 0.075);
+  --border: rgba(148, 197, 255, 0.1);
+  --border-strong: rgba(148, 197, 255, 0.2);
+  --text: #e7eef8;
+  --text-muted: #9aa8bd;
+  --text-dim: #62718a;
+  --accent: #22d3ee;
+  --accent-2: #818cf8;
+  --accent-rgb: 34, 211, 238;
+  --on-accent: #03141a;
+  --nav-bg: rgba(6, 10, 20, 0.72);
+  --glow-1: rgba(34, 211, 238, 0.18);
+  --glow-2: rgba(129, 140, 248, 0.16);
+  --shadow: 0 18px 50px -20px rgba(0, 0, 0, 0.8);
+}
+
+[data-theme='emerald'] {
+  color-scheme: dark;
+  --bg: #090c0b;
+  --bg-2: #0e1311;
+  --surface: rgba(209, 250, 229, 0.035);
+  --surface-solid: #111816;
+  --surface-2: rgba(209, 250, 229, 0.065);
+  --border: rgba(209, 250, 229, 0.08);
+  --border-strong: rgba(209, 250, 229, 0.17);
+  --text: #edf5f0;
+  --text-muted: #a1b3aa;
+  --text-dim: #6a7d74;
+  --accent: #34d399;
+  --accent-2: #a3e635;
+  --accent-rgb: 52, 211, 153;
+  --on-accent: #032b1b;
+  --nav-bg: rgba(9, 12, 11, 0.72);
+  --glow-1: rgba(52, 211, 153, 0.17);
+  --glow-2: rgba(163, 230, 53, 0.08);
+  --shadow: 0 18px 50px -20px rgba(0, 0, 0, 0.8);
+}
+
+[data-theme='aurora'] {
+  color-scheme: dark;
+  --bg: #0b0814;
+  --bg-2: #110d1d;
+  --surface: rgba(221, 214, 254, 0.04);
+  --surface-solid: #151025;
+  --surface-2: rgba(221, 214, 254, 0.07);
+  --border: rgba(221, 214, 254, 0.09);
+  --border-strong: rgba(221, 214, 254, 0.18);
+  --text: #f3effc;
+  --text-muted: #aca4c6;
+  --text-dim: #746c90;
+  --accent: #a78bfa;
+  --accent-2: #f472b6;
+  --accent-rgb: 167, 139, 250;
+  --on-accent: #170b33;
+  --nav-bg: rgba(11, 8, 20, 0.72);
+  --glow-1: rgba(167, 139, 250, 0.2);
+  --glow-2: rgba(244, 114, 182, 0.12);
+  --shadow: 0 18px 50px -20px rgba(0, 0, 0, 0.8);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f7f8fb;
+  --bg-2: #eef1f6;
+  --surface: #ffffff;
+  --surface-solid: #ffffff;
+  --surface-2: #f1f4f9;
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-dim: #8391a7;
+  --accent: #e11d48;
+  --accent-2: #f97316;
+  --accent-rgb: 225, 29, 72;
+  --on-accent: #ffffff;
+  --nav-bg: rgba(255, 255, 255, 0.78);
+  --glow-1: rgba(225, 29, 72, 0.1);
+  --glow-2: rgba(249, 115, 22, 0.08);
+  --shadow: 0 16px 40px -18px rgba(15, 23, 42, 0.18);
+}
