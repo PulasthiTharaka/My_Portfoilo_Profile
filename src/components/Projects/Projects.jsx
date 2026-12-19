@@ -28,7 +28,7 @@ export default function Projects() {
           id="projects-title"
           eyebrow="Featured work"
           title="Projects I’ve built and led"
-          subtitle="Enterprise automation at CBL Group, plus research and university projects."
+          subtitle="Enterprise, cloud and mobile work at CBL Group, plus research and university projects."
         />
 
         <Reveal className="projects__filters" role="group" aria-label="Filter projects by category">
@@ -58,7 +58,7 @@ export default function Projects() {
               delay={(i % 3) * 80}
               className={`projects__item ${project.featured ? 'projects__item--featured' : ''}`}
             >
-              <ProjectCard project={project} />
+              <ProjectCard project={project} index={projects.indexOf(project)} />
             </Reveal>
           ))}
         </ul>

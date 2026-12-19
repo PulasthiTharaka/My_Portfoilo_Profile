@@ -4,8 +4,6 @@ import Icon from '../Icon/Icon';
 import './Footer.css';
 
 export default function Footer() {
-  const year = new Date().getFullYear();
-
   return (
     <footer className="footer">
       <div className="container footer__inner">
@@ -39,8 +37,7 @@ export default function Footer() {
       </div>
 
       <div className="container footer__bottom">
-        <p>© {year} {profile.name}. All rights reserved.</p>
-        <p>Built with React &amp; Vite</p>
+        <p>{profile.name}. All rights reserved.</p>
       </div>
     </footer>
   );

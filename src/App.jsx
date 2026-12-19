@@ -6,10 +6,10 @@ import Projects from './components/Projects/Projects';
 import Skills from './components/Skills/Skills';
 import GitHubRepos from './components/GitHubRepos/GitHubRepos';
 import Education from './components/Education/Education';
-import References from './components/References/References';
 import Contact from './components/Contact/Contact';
 import Footer from './components/Footer/Footer';
 import BackToTop from './components/BackToTop/BackToTop';
+import ScrollProgress from './components/ScrollProgress/ScrollProgress';
 
 export default function App() {
   return (
@@ -17,6 +17,7 @@ export default function App() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
+      <ScrollProgress />
       <Header />
       <main id="main">
         <Hero />
@@ -26,7 +27,6 @@ export default function App() {
         <Skills />
         <GitHubRepos />
         <Education />
-        <References />
         <Contact />
       </main>
       <Footer />

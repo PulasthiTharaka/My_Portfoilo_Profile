@@ -317,6 +317,100 @@ h4 {
   }
 }
 
+/* ---------- Print: clean, ink-friendly one-column CV ---------- */
+
+@media print {
+  :root,
+  [data-theme] {
+    --bg: #fff;
+    --bg-2: #fff;
+    --surface: #fff;
+    --surface-solid: #fff;
+    --surface-2: #f4f4f5;
+    --border: #d4d4d8;
+    --border-strong: #a1a1aa;
+    --text: #111;
+    --text-muted: #333;
+    --text-dim: #666;
+    --accent: #b0003a;
+    --accent-2: #b0003a;
+    --accent-rgb: 176, 0, 58;
+    --on-accent: #fff;
+    --shadow: none;
+  }
+  @page {
+    margin: 14mm;
+  }
+  html {
+    scroll-padding-top: 0;
+  }
+  body {
+    font-size: 11pt;
+    background: #fff !important;
+    color: #111;
+  }
+  .header,
+  .mobile-menu,
+  .scroll-progress,
+  .back-to-top,
+  .skip-link,
+  .toast,
+  .hero__bg,
+  .hero__scroll,
+  .hero__visual,
+  .hero__ctas,
+  .about__actions,
+  .projects__filters,
+  .github,
+  .contact__form-wrap,
+  .theme-switcher,
+  .footer__nav,
+  .footer__socials {
+    display: none !important;
+  }
+  .section,
+  .hero {
+    min-height: 0;
+    padding-block: 18pt;
+    border: none !important;
+    background: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .card,
+  .quick-card {
+    box-shadow: none !important;
+    transform: none !important;
+    break-inside: avoid;
+  }
+  .text-gradient,
+  .hero__name {
+    background: none !important;
+    -webkit-text-fill-color: currentColor;
+    color: var(--accent) !important;
+  }
+  .hero__name {
+    color: #111 !important;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    color: #666;
+    font-size: 9pt;
+    word-break: break-all;
+  }
+  .hero__socials a::after,
+  .contact__actions a::after,
+  .footer a::after {
+    content: none !important;
+  }
+}
+
 /* ---------- Breakpoints: 1024 / 768 / 480 ---------- */
 
 @media (max-width: 768px) {

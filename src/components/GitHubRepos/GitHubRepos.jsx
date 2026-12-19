@@ -5,6 +5,7 @@ import SectionHeading from '../SectionHeading/SectionHeading';
 import Reveal from '../Reveal/Reveal';
 import Icon from '../Icon/Icon';
 import RepoCard from './RepoCard';
+import { extraRepos } from '../../data/extraRepos';
 import './GitHubRepos.css';
 
 const SOURCE_TEXT = {
@@ -22,11 +23,38 @@ const timeAgo = (ts) => {
   return new Date(ts).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 };
 
+const VISIBILITY_FILTERS = [
+  { id: 'all', label: 'All' },
+  { id: 'public', label: 'Public' },
+  { id: 'private-org', label: 'Private & Org' },
+];
+
+const matchesVisibility = (repo, filter) =>
+  filter === 'all' || (filter === 'public' ? repo.visibility === 'public' : repo.visibility !== 'public');
+
+const timeOf = (r) => Date.parse(r.pushed_at ?? r.updated_at ?? '') || 0;
+
 export default function GitHubRepos() {
-  const { repos, source, updatedAt, loading, refresh } = useGithubRepos(profile.githubUser);
+  const { repos: liveRepos, source, updatedAt, loading, refresh } = useGithubRepos(profile.githubUser);
   const [query, setQuery] = useState('');
   const [language, setLanguage] = useState('all');
+  const [visibility, setVisibility] = useState('all');
   const [sort, setSort] = useState('updated');
+
+  // Live public repos + curated team/org and private entries (skipping any that went public since).
+  const repos = useMemo(() => {
+    const live = liveRepos.map((r) => ({ ...r, visibility: 'public' }));
+    const liveNames = new Set(live.map((r) => r.name.toLowerCase()));
+    const extra = extraRepos
+      .filter((r) => !(r.owner === profile.githubUser && liveNames.has(r.name.toLowerCase())))
+      .map((r) => ({ stargazers_count: 0, forks_count: 0, topics: [], ...r }));
+    return [...live, ...extra];
+  }, [liveRepos]);
+
+  const visibilityCounts = useMemo(
+    () => Object.fromEntries(VISIBILITY_FILTERS.map((f) => [f.id, repos.filter((r) => matchesVisibility(r, f.id)).length])),
+    [repos],
+  );
 
   const languages = useMemo(() => {
     const counts = new Map();
@@ -40,20 +68,22 @@ export default function GitHubRepos() {
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     return repos
+      .filter((r) => matchesVisibility(r, visibility))
       .filter((r) => language === 'all' || (r.language ?? 'Other') === language)
       .filter(
         (r) =>
           !q ||
           r.name.toLowerCase().includes(q) ||
           (r.description ?? '').toLowerCase().includes(q) ||
+          (r.owner ?? '').toLowerCase().includes(q) ||
           r.topics.some((t) => t.includes(q)),
       )
       .sort((a, b) =>
         sort === 'stars'
-          ? b.stargazers_count - a.stargazers_count || Date.parse(b.pushed_at) - Date.parse(a.pushed_at)
-          : Date.parse(b.pushed_at ?? b.updated_at) - Date.parse(a.pushed_at ?? a.updated_at),
+          ? b.stargazers_count - a.stargazers_count || timeOf(b) - timeOf(a)
+          : timeOf(b) - timeOf(a),
       );
-  }, [repos, query, language, sort]);
+  }, [repos, query, language, visibility, sort]);
 
   const activeLanguage = languages.some(([l]) => l === language) ? language : 'all';
 
@@ -64,7 +94,7 @@ export default function GitHubRepos() {
           id="github-title"
           eyebrow="Open source"
           title="GitHub repositories"
-          subtitle="Pulled live from my GitHub profile, so new repositories show up here automatically."
+          subtitle="Public repositories load live from GitHub, so new work appears automatically. Team, organization and private projects are listed too, without exposing private code."
         />
 
         <Reveal className="github__toolbar">
@@ -86,6 +116,23 @@ export default function GitHubRepos() {
               <option value="stars">Most stars</option>
             </select>
           </label>
+        </Reveal>
+
+        <Reveal className="github__visibility" role="group" aria-label="Filter by visibility" delay={30}>
+          {VISIBILITY_FILTERS.map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              className={`github__seg ${visibility === f.id ? 'is-active' : ''}`}
+              aria-pressed={visibility === f.id}
+              onClick={() => setVisibility(f.id)}
+            >
+              {f.id === 'private-org' && <Icon name="eyeOff" size={14} />}
+              {f.id === 'public' && <Icon name="eye" size={14} />}
+              {f.label}
+              <span className="chip__count">{visibilityCounts[f.id]}</span>
+            </button>
+          ))}
         </Reveal>
 
         <Reveal className="github__chips" role="group" aria-label="Filter by language" delay={60}>
@@ -139,6 +186,7 @@ export default function GitHubRepos() {
               onClick={() => {
                 setQuery('');
                 setLanguage('all');
+                setVisibility('all');
               }}
             >
               Clear filters

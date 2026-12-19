@@ -70,6 +70,50 @@
   animation: hero-spin 80s linear infinite;
 }
 
+/* small floating tech accents */
+.hero__float {
+  position: absolute;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  backdrop-filter: blur(6px);
+  animation: hero-float 9s ease-in-out infinite;
+}
+
+.hero__float--1 {
+  top: 18%;
+  left: 46%;
+  color: var(--accent);
+}
+
+.hero__float--2 {
+  bottom: 22%;
+  left: 40%;
+  animation-delay: -2s;
+}
+
+.hero__float--3 {
+  top: 14%;
+  right: 6%;
+  animation-delay: -4s;
+}
+
+.hero__float--4 {
+  bottom: 12%;
+  right: 30%;
+  animation-delay: -6s;
+}
+
+@media (max-width: 860px) {
+  .hero__float {
+    display: none;
+  }
+}
+
 @keyframes hero-drift {
   to {
     transform: translate3d(-40px, 30px, 0) scale(1.08);
@@ -242,7 +286,7 @@
   height: 100%;
   border-radius: 24px;
   object-fit: cover;
-  object-position: center 18%;
+  object-position: center top;
 }
 
 .hero__badge {
