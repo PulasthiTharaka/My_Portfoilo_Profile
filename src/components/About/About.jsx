@@ -44,6 +44,16 @@ export default function About() {
             {profile.about}
           </Reveal>
 
+          <Reveal className="about__ai" delay={110}>
+            <span className="about__ai-icon" aria-hidden="true">
+              <Icon name="sparkle" size={20} />
+            </span>
+            <div>
+              <p className="about__ai-title">AI-assisted engineering workflow</p>
+              <p className="about__ai-text">{profile.aiWorkflow}</p>
+            </div>
+          </Reveal>
+
           <Reveal as="ul" className="about__facts" delay={140}>
             <li>
               <Icon name="mapPin" size={18} />

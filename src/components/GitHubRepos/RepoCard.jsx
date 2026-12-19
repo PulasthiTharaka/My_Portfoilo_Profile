@@ -19,6 +19,12 @@ const LANGUAGE_COLORS = {
   Shell: '#89e051',
 };
 
+const VISIBILITY = {
+  public: { label: 'Public', icon: 'eye' },
+  org: { label: 'Team / Org', icon: 'users' },
+  private: { label: 'Private', icon: 'eyeOff' },
+};
+
 const prettyName = (name) => name.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
 
 const formatDate = (iso) =>
@@ -26,19 +32,32 @@ const formatDate = (iso) =>
 
 export default function RepoCard({ repo }) {
   const language = repo.language ?? 'Other';
-  const homepage = repo.homepage && /^https?:\/\//.test(repo.homepage) ? repo.homepage : null;
+  const vis = VISIBILITY[repo.visibility] ?? VISIBILITY.public;
+  const isPrivate = repo.visibility === 'private';
+  const link = !isPrivate && repo.html_url;
+  const homepage = !isPrivate && repo.homepage && /^https?:\/\//.test(repo.homepage) ? repo.homepage : null;
+  const date = repo.pushed_at ?? repo.updated_at;
 
   return (
-    <article className="repo-card card card--hover">
+    <article className={`repo-card card card--hover repo-card--${repo.visibility}`}>
       <header className="repo-card__header">
-        <Icon name="code" size={18} className="repo-card__icon" />
+        <Icon name={isPrivate ? 'eyeOff' : 'code'} size={18} className="repo-card__icon" />
         <h3 className="repo-card__name">
-          <a href={repo.html_url} target="_blank" rel="noopener noreferrer">
-            {prettyName(repo.name)}
-          </a>
+          {link ? (
+            <a href={link} target="_blank" rel="noopener noreferrer">
+              {prettyName(repo.name)}
+            </a>
+          ) : (
+            prettyName(repo.name)
+          )}
         </h3>
-        {repo.archived && <span className="tag tag--neutral">Archived</span>}
+        <span className={`repo-card__vis repo-card__vis--${repo.visibility}`}>
+          <Icon name={vis.icon} size={12} />
+          {vis.label}
+        </span>
       </header>
+
+      {repo.owner && repo.visibility !== 'public' && <p className="repo-card__owner">{repo.owner}</p>}
 
       <p className={`repo-card__desc ${repo.description ? '' : 'is-empty'}`}>
         {repo.description || 'No description yet.'}
@@ -59,22 +78,35 @@ export default function RepoCard({ repo }) {
           <span className="repo-card__lang-dot" style={{ background: LANGUAGE_COLORS[language] ?? 'var(--text-dim)' }} />
           {language}
         </span>
-        <span title="Stars">
-          <Icon name="star" size={14} /> {repo.stargazers_count}
-        </span>
-        <span title="Forks">
-          <Icon name="fork" size={14} /> {repo.forks_count}
-        </span>
-        <span title="Last updated">
-          <Icon name="clock" size={14} /> {formatDate(repo.pushed_at ?? repo.updated_at)}
-        </span>
+        {!isPrivate && (
+          <>
+            <span title="Stars">
+              <Icon name="star" size={14} /> {repo.stargazers_count}
+            </span>
+            <span title="Forks">
+              <Icon name="fork" size={14} /> {repo.forks_count}
+            </span>
+          </>
+        )}
+        {date && (
+          <span title="Last updated">
+            <Icon name="clock" size={14} /> {formatDate(date)}
+          </span>
+        )}
       </div>
 
       <div className="repo-card__links">
-        <a href={repo.html_url} target="_blank" rel="noopener noreferrer" className="repo-card__link">
-          <Icon name="github" size={15} />
-          Code
-        </a>
+        {link ? (
+          <a href={link} target="_blank" rel="noopener noreferrer" className="repo-card__link">
+            <Icon name="github" size={15} />
+            Code
+          </a>
+        ) : (
+          <span className="repo-card__private-note">
+            <Icon name="eyeOff" size={15} />
+            Code is private — details on request
+          </span>
+        )}
         {homepage && (
           <a href={homepage} target="_blank" rel="noopener noreferrer" className="repo-card__link">
             <Icon name="external" size={15} />

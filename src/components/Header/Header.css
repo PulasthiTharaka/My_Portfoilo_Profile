@@ -1,16 +1,14 @@
+/* At the top of the page the bar is transparent; once scrolled it floats as a frosted-glass pill. */
 .header {
   position: fixed;
   inset: 0 0 auto;
   z-index: 100;
-  border-bottom: 1px solid transparent;
-  transition: background-color 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
+  padding-top: 0;
+  transition: padding-top 0.35s var(--ease);
 }
 
 .header--scrolled {
-  background: var(--nav-bg);
-  border-bottom-color: var(--border);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  padding-top: 10px;
 }
 
 .header__inner {
@@ -19,6 +17,27 @@
   justify-content: space-between;
   gap: 24px;
   height: var(--header-h);
+  border: 1px solid transparent;
+  border-radius: 20px;
+  transition: height 0.35s var(--ease), background-color 0.35s ease, border-color 0.35s ease,
+    box-shadow 0.35s ease, max-width 0.35s var(--ease);
+}
+
+.header--scrolled .header__inner {
+  height: 62px;
+  max-width: calc(var(--container) - 16px);
+  padding-inline: 14px;
+  border-color: var(--border);
+  background: var(--nav-bg);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+@media (max-width: 1200px) {
+  .header--scrolled .header__inner {
+    width: calc(100% - 24px);
+  }
 }
 
 .header__logo {
@@ -86,7 +105,7 @@
 
 .mobile-menu {
   position: fixed;
-  inset: var(--header-h) 0 0;
+  inset: calc(var(--header-h) + 4px) 0 0;
   z-index: 99;
   overflow-y: auto;
   padding-block: 24px 40px;

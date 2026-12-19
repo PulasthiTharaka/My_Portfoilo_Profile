@@ -13,6 +13,10 @@ export default function Hero() {
         <span className="hero__glow hero__glow--1" />
         <span className="hero__glow hero__glow--2" />
         <span className="hero__orbit" />
+        <span className="hero__float hero__float--1">{'</>'}</span>
+        <span className="hero__float hero__float--2">SQL</span>
+        <span className="hero__float hero__float--3">API</span>
+        <span className="hero__float hero__float--4">Azure</span>
       </div>
 
       <div className="container hero__inner">
