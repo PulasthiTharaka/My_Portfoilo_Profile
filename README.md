@@ -1,10 +1,19 @@
 # Pulasthi Gunasekara · Portfolio
 
+[![Live site](https://img.shields.io/badge/live-portfolio--9b9f7.web.app-E11D48?style=flat)](https://portfolio-9b9f7.web.app/)
+![React 19](https://img.shields.io/badge/React-19-20232A?style=flat&logo=react&logoColor=61DAFB)
+![Vite 8](https://img.shields.io/badge/Vite-8-646CFF?style=flat&logo=vite&logoColor=white)
+![Firebase Hosting](https://img.shields.io/badge/Firebase-Hosting-FFCA28?style=flat&logo=firebase&logoColor=black)
+
 Personal portfolio of **Pulasthi Gunasekara**, Senior Software Engineer at Ceylon Biscuits Limited (CBL Group), Sri Lanka.
 
 **Live site:** https://portfolio-9b9f7.web.app/
 
 A single-page React site: hero, about, experience timeline, projects, skills, a GitHub repository browser, education with certifications, and a direct-contact section. It has five colour themes, scroll animations, a print-friendly layout, and works on phones, tablets and desktops.
+
+| Home | Projects |
+|:---:|:---:|
+| <img src="docs/screenshots/portfolio-home.png" width="420" alt="Home section"> | <img src="docs/screenshots/portfolio-projects.png" width="420" alt="Projects section"> |
 
 ---
 
