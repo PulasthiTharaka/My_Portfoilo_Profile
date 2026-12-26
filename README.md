@@ -115,6 +115,10 @@ npm run deploy                  # = npm run build && firebase deploy --only host
 
 The site is then live at https://portfolio-9b9f7.web.app/.
 
+## Credits
+
+Designed and developed by [Pulasthi Tharaka](https://github.com/PulasthiTharaka).
+
 ## License
 
 © Pulasthi Gunasekara. All rights reserved. The code structure may be used for reference; the personal content, photos and CV may not be reused.
