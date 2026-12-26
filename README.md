@@ -13,15 +13,38 @@ A single-page React site: hero, about, experience timeline, projects, skills, a 
 - **Five colour themes:** Crimson Obsidian (default), Cyber Slate, Emerald Dark, Aurora Violet and Minimal Light. The choice is saved in `localStorage`, follows you across open tabs, and is applied before first paint so the page never flashes the wrong colours. First-time visitors whose system is set to light mode get Minimal Light.
 - **Top scroll-progress bar** and a **floating frosted-glass navbar** that highlights the section you're reading, plus a full-screen mobile menu.
 - **Hero** with a typing animation of roles and *View Projects / Download CV / Contact Me* buttons.
-- **About** with key stats and an AI-assisted engineering workflow highlight.
-- **Experience timeline**, **text-focused project cards** with category filters (Enterprise, Cloud & Backend, Mobile, Web, Research) and role badges, and **grouped skill badges**.
-- **GitHub section:** public repositories load live from the GitHub API (cached in `localStorage` for 30 minutes, with a bundled snapshot fallback if GitHub is unreachable or rate-limited). Team, organization and private projects from `extraRepos.js` are listed alongside them. Private entries have **no link**, so visitors never see private code or hit a 404. Filters: search, Public / Private & Org, language, and sorting.
+- **About** with key stats and a Dual-AI engineering workflow highlight (Claude + Gemini).
+- **Experience timeline**, **text-focused project cards** with category filters (Enterprise, Cloud & Backend, Mobile, Web, Research) role badges, and links to the live app and source code where they are public. **Grouped skill badges**.
+- **GitHub section:** public repositories load live from the GitHub API (cached in `localStorage` for 30 minutes, with a bundled snapshot fallback if GitHub is unreachable or rate-limited). Team, organization and private projects from `extraRepos.js` are listed alongside them. Forked team projects are labelled. Private entries have **no link**, so visitors never see private code or hit a 404. Filters: search, Public / Private & Org, language, and sorting.
 - **Academic background** plus **Licenses & certifications**.
 - **Direct contact:** a short form that opens the visitor's own email app with the subject and message filled in (`mailto:`), a one-click **Copy email** button with "Copied!" feedback, and quick-action cards for email, phone, WhatsApp, GitHub, LinkedIn and the CV. No third-party email service and no API keys.
 - **Downloadable CV** served from `public/cv/`.
 - **Print-friendly:** printing the page gives a clean, ink-friendly one-column CV.
 - Accessibility: semantic landmarks, skip link, alt text, labelled icon links, keyboard-friendly menus, visible focus rings, and respect for "reduce motion".
-- SEO: meta description, Open Graph and Twitter cards with a generated share image, JSON-LD `Person` data, and a web app manifest.
+- Colour contrast of at least 4.5:1 for body text in all five themes.
+- SEO: meta description, Open Graph and Twitter cards with a generated share image, JSON-LD `Person` data, sitemap, robots.txt and a web app manifest.
+
+## Showcased work
+
+**Live products**
+
+| Product | What it is | Link |
+|---|---|---|
+| TeaMate | Office tea ordering and kitchen tracking in English, Sinhala and Tamil | https://tea-mate-1dac5.web.app |
+| ARANA SPICES | Ceylon cinnamon and spice catalogue with WhatsApp/Messenger ordering | https://aranaproducts-7485c.web.app |
+| Flora Bloom | Storefront and admin portal for plants, flowers and handmade accessories | https://florabloom-e7e78.web.app |
+| SignalTrail | Telemetry comparison dashboard with APK downloads | https://common-4ffba.web.app |
+
+**Open source**
+
+- [CodeSentinel AI](https://github.com/PulasthiTharaka/CodeSentinel-AI): code security auditor and test-pack generator (flagship)
+- [TeaMate](https://github.com/PulasthiTharaka/TeaMate-Office-Tea-Counting-System)
+- [Supermarket OSGi Microservices](https://github.com/PulasthiTharaka/Supermarket-OSGi-Microservices)
+- [Koa React Posts App](https://github.com/PulasthiTharaka/Koa-React-Posts-App)
+- [React Native Todo App](https://github.com/PulasthiTharaka/React-Native-Todo-App)
+- [Hotel Reservation Database](https://github.com/PulasthiTharaka/Hotel-Reservation-Database)
+
+**Enterprise (CBL Group):** CBL Focus, CBL Smart Factory, AURA, CBL Connect API documentation, Azure messaging and serverless, Android, database engineering, and thermal printing. Descriptions only; no source code or internal details.
 
 ## Tech stack
 
@@ -48,7 +71,7 @@ my-cv/
 │   ├── favicon.svg, icon-192.png, icon-512.png, apple-touch-icon.png
 │   ├── og-image.jpg           # social share image
 │   ├── manifest.webmanifest
-│   └── robots.txt
+│   └── robots.txt, sitemap.xml
 ├── scripts/
 │   ├── optimize-images.mjs    # photos -> src/assets/profile, icons, share image
 │   └── fetch-github-snapshot.mjs
@@ -69,7 +92,7 @@ my-cv/
 
 ### Editing content
 
-Everything shown on the page comes from `src/data/`. To add a project, add an object to `projects.js`. To change your title or links, edit `profile.js`. You never need to touch the components for content changes.
+Everything shown on the page comes from `src/data/`. To add a project, add an object to `projects.js` (optional `liveUrl` and `repoUrl` add the buttons; only set `repoUrl` for public repositories). To change your title or links, edit `profile.js`. You never need to touch the components for content changes.
 
 To list more private or organization repositories, add them to `extraRepos.js`. Use `visibility: 'org'` for public repos owned by a team-mate or organization (these get a link), and `visibility: 'private'` for private ones (no link is ever shown).
 
@@ -81,6 +104,15 @@ Requires Node.js 20+.
 npm install
 npm run dev               # http://localhost:5173
 ```
+
+### How the GitHub section gets its data
+
+1. A `localStorage` copy less than 30 minutes old is used as is.
+2. Otherwise the live GitHub API is called.
+3. If that fails, an older cached copy is used, then `githubSnapshot.json`.
+4. Entries from `extraRepos.js` are merged in. If one of your private repositories becomes public under the same name, the live entry replaces it.
+
+Run `npm run snapshot` before deploying after you add, rename or remove repositories.
 
 ### Scripts
 

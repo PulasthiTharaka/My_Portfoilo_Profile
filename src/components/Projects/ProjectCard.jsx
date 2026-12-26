@@ -4,7 +4,7 @@ import Icon from '../Icon/Icon';
 const categoryLabel = Object.fromEntries(projectCategories.map((c) => [c.id, c.label]));
 
 export default function ProjectCard({ project, index }) {
-  const { title, context, role, featured, categories, summary, points, stats, tech } = project;
+  const { title, context, role, featured, categories, summary, points, stats, tech, liveUrl, repoUrl } = project;
 
   return (
     <article className={`project-card card card--hover ${featured ? 'project-card--featured' : ''}`}>
@@ -19,6 +19,9 @@ export default function ProjectCard({ project, index }) {
               <Icon name="sparkle" size={12} />
               Featured
             </li>
+          )}
+          {liveUrl && (
+            <li className="project-card__pill project-card__pill--live">Live</li>
           )}
           {categories.map((c) => (
             <li key={c} className="project-card__pill">
@@ -64,6 +67,23 @@ export default function ProjectCard({ project, index }) {
           </li>
         ))}
       </ul>
+
+      {(liveUrl || repoUrl) && (
+        <div className="project-card__links">
+          {liveUrl && (
+            <a href={liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn--primary btn--sm" aria-label={`Open live app: ${title}`}>
+              <Icon name="external" size={15} />
+              Open live app
+            </a>
+          )}
+          {repoUrl && (
+            <a href={repoUrl} target="_blank" rel="noopener noreferrer" className="btn btn--ghost btn--sm" aria-label={`Code on GitHub: ${title}`}>
+              <Icon name="github" size={15} />
+              Code
+            </a>
+          )}
+        </div>
+      )}
     </article>
   );
 }

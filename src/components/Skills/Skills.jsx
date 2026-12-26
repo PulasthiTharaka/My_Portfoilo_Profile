@@ -21,7 +21,7 @@ export default function Skills() {
               as="li"
               key={group.id}
               delay={(i % 3) * 80}
-              className={`skills__item ${group.id === 'databases' || group.id === 'frameworks' ? 'skills__item--wide' : ''}`}
+              className={`skills__item ${group.wide ? 'skills__item--wide' : ''}`}
             >
               <article className="skill-card card card--hover">
                 <header className="skill-card__header">

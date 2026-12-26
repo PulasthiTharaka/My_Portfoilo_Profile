@@ -7,7 +7,6 @@ const line = {
   download: <path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" />,
   arrowRight: <path d="M5 12h14m-6-6l6 6-6 6" />,
   arrowUp: <path d="M12 19V5m-6 6l6-6 6 6" />,
-  arrowDown: <path d="M12 5v14m-6-6l6 6 6-6" />,
   external: <path d="M14 4h6v6m0-6L10 14M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />,
   mail: (
     <>
@@ -80,19 +79,6 @@ const line = {
       <path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6" />
     </>
   ),
-  chart: (
-    <>
-      <path d="M3 3v18h18" />
-      <path d="M7 15l4-4 3 3 6-7" />
-    </>
-  ),
-  factory: (
-    <>
-      <path d="M3 21V10l6 4V10l6 4V6l6 3v12H3z" />
-      <path d="M7 17h2M12 17h2M17 17h2" />
-    </>
-  ),
-  wave: <path d="M3 12h2l2-6 3 12 3-9 2 6 2-3h4" />,
   code: <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />,
   layers: (
     <>
@@ -134,7 +120,6 @@ const line = {
     <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z" />
   ),
   sparkle: <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" />,
-  quote: <path d="M7 7h4v4c0 3-1.5 5-4 6M15 7h4v4c0 3-1.5 5-4 6" />,
 };
 
 const filled = {

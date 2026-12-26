@@ -78,7 +78,7 @@
 }
 
 .github__seg.is-active {
-  background: var(--accent);
+  background: var(--accent-strong);
   color: var(--on-accent);
 }
 
@@ -224,7 +224,7 @@
 .repo-card__vis--private {
   border-color: rgba(234, 179, 8, 0.45);
   background: rgba(234, 179, 8, 0.1);
-  color: #ca8a04;
+  color: color-mix(in srgb, #eab308 50%, var(--text));
 }
 
 .repo-card--private {

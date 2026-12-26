@@ -17,6 +17,7 @@ const LANGUAGE_COLORS = {
   Blade: '#f7523f',
   Vue: '#41b883',
   Shell: '#89e051',
+  R: '#198ce7',
 };
 
 const VISIBILITY = {
@@ -57,6 +58,7 @@ export default function RepoCard({ repo }) {
         </span>
       </header>
 
+      {repo.fork && <p className="repo-card__owner">Team project (fork)</p>}
       {repo.owner && repo.visibility !== 'public' && <p className="repo-card__owner">{repo.owner}</p>}
 
       <p className={`repo-card__desc ${repo.description ? '' : 'is-empty'}`}>

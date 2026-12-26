@@ -27,7 +27,7 @@ export default function Hero() {
           </p>
 
           <h1 className="hero__title" id="hero-title">
-            <span className="hero__hello">Hi, I’m</span>
+            <span className="hero__hello">Hi, I’m</span>{' '}
             <span className="hero__name">{profile.name}</span>
           </h1>
 

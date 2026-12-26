@@ -49,24 +49,25 @@ export default function About() {
               <Icon name="sparkle" size={20} />
             </span>
             <div>
-              <p className="about__ai-title">AI-assisted engineering workflow</p>
-              <p className="about__ai-text">{profile.aiWorkflow}</p>
+              <p className="about__ai-title">{profile.aiWorkflow.title}</p>
+              <p className="about__ai-text">{profile.aiWorkflow.text}</p>
+              <ul className="about__ai-tools">
+                {profile.aiWorkflow.tools.map((t) => (
+                  <li key={t.name}>
+                    <strong>{t.name}</strong> for {t.use}.
+                  </li>
+                ))}
+              </ul>
             </div>
           </Reveal>
 
           <Reveal as="ul" className="about__facts" delay={140}>
-            <li>
-              <Icon name="mapPin" size={18} />
-              {profile.shortLocation}
-            </li>
-            <li>
-              <Icon name="briefcase" size={18} />
-              CBL Group since June 2022
-            </li>
-            <li>
-              <Icon name="graduation" size={18} />
-              BSc (Hons) IT – SLIIT
-            </li>
+            {profile.facts.map((f) => (
+              <li key={f.text}>
+                <Icon name={f.icon} size={18} />
+                {f.text}
+              </li>
+            ))}
           </Reveal>
 
           <ul className="about__stats">

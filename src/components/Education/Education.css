@@ -48,7 +48,7 @@
 
 .edu-card__detail {
   margin-top: 6px;
-  color: var(--accent);
+  color: color-mix(in srgb, var(--accent) 80%, var(--text));
   font-size: 14px;
   font-weight: 500;
 }

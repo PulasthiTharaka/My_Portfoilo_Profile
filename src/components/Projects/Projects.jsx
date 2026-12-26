@@ -28,7 +28,7 @@ export default function Projects() {
           id="projects-title"
           eyebrow="Featured work"
           title="Projects I’ve built and led"
-          subtitle="Enterprise, cloud and mobile work at CBL Group, plus research and university projects."
+          subtitle="Enterprise work at CBL Group, live products, open source, and research and university projects."
         />
 
         <Reveal className="projects__filters" role="group" aria-label="Filter projects by category">

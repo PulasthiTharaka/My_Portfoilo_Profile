@@ -94,7 +94,7 @@ h4 {
   z-index: 2000;
   padding: 10px 16px;
   border-radius: var(--radius-sm);
-  background: var(--accent);
+  background: var(--accent-strong);
   color: var(--on-accent);
   font-weight: 600;
   transform: translateY(-160%);
@@ -170,7 +170,7 @@ h4 {
 }
 
 .btn--primary {
-  background: linear-gradient(120deg, var(--accent), color-mix(in srgb, var(--accent) 70%, var(--accent-2)));
+  background: linear-gradient(120deg, var(--accent-strong), color-mix(in srgb, var(--accent-strong) 92%, var(--accent-2)));
   color: var(--on-accent);
   box-shadow: 0 10px 30px -10px rgba(var(--accent-rgb), 0.65);
 }
@@ -244,7 +244,7 @@ h4 {
 
 .chip.is-active {
   color: var(--on-accent);
-  background: var(--accent);
+  background: var(--accent-strong);
   border-color: var(--accent);
 }
 
@@ -260,7 +260,7 @@ h4 {
   padding: 4px 10px;
   border-radius: 8px;
   background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent);
+  color: color-mix(in srgb, var(--accent) 72%, var(--text));
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 500;
@@ -334,6 +334,7 @@ h4 {
     --text-dim: #666;
     --accent: #b0003a;
     --accent-2: #b0003a;
+    --accent-strong: #b0003a;
     --accent-rgb: 176, 0, 58;
     --on-accent: #fff;
     --shadow: none;

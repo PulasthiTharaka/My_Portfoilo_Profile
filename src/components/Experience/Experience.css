@@ -38,7 +38,7 @@
 
 .timeline__marker.is-current {
   border-color: var(--accent);
-  background: var(--accent);
+  background: var(--accent-strong);
   color: var(--on-accent);
   box-shadow: 0 0 0 6px rgba(var(--accent-rgb), 0.15);
 }
@@ -87,7 +87,7 @@
   padding: 3px 10px;
   border-radius: 999px;
   background: rgba(34, 197, 94, 0.14);
-  color: #22c55e;
+  color: color-mix(in srgb, #22c55e 50%, var(--text));
   font-size: 12px;
   font-weight: 600;
 }

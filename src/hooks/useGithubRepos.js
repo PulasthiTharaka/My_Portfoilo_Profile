@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import snapshot from '../data/githubSnapshot.json';
 
-const CACHE_KEY = 'pg-github-repos-v1';
+const CACHE_KEY = 'pg-github-repos-v2';
 const CACHE_TTL = 30 * 60 * 1000; // 30 minutes
 
 function readCache() {
@@ -36,6 +36,7 @@ const clean = (repos) =>
       forks_count: r.forks_count,
       updated_at: r.updated_at,
       pushed_at: r.pushed_at,
+      fork: r.fork,
       archived: r.archived,
       topics: r.topics ?? [],
     }));
