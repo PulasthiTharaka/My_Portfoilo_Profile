@@ -97,4 +97,12 @@ export const extraRepos = [
     language: 'PHP',
     visibility: 'private',
   },
+  {
+    id: 'private-road',
+    name: 'Road_Management_System',
+    owner: 'PulasthiTharaka',
+    description: 'Two-page static website for a road construction company, built with HTML, CSS and JavaScript.',
+    language: 'HTML',
+    visibility: 'private',
+  },
 ];
