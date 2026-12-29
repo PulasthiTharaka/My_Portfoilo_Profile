@@ -25,7 +25,7 @@ export const projects = [
     points: [
       'Managed database architecture and backend implementation across the platform.',
       'Managed 10+ mobile apps and 6+ web platforms, plus integrated third-party apps.',
-      'Designed and built backend systems for Focus Main App, Target Automation, Intensive Automation, Asset Management and more.',
+      'Designed and built backend systems for Focus Main App, Target Automation, Incentive Automation, Asset Management and more.',
       'Created and managed databases with advanced SQL functions, stored procedures, triggers and optimised schema designs.',
     ],
     stats: [
