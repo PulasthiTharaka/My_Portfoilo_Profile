@@ -32,6 +32,10 @@ const VISIBILITY_FILTERS = [
 const matchesVisibility = (repo, filter) =>
   filter === 'all' || (filter === 'public' ? repo.visibility === 'public' : repo.visibility !== 'public');
 
+// Small beginner projects: always listed after everything else, whatever the sort order.
+const LISTED_LAST = new Set(['Temperature-Converter-Mobile-App']);
+const listedLast = (r) => Number(LISTED_LAST.has(r.name));
+
 const timeOf = (r) => Date.parse(r.pushed_at ?? r.updated_at ?? '') || 0;
 
 export default function GitHubRepos() {
@@ -78,10 +82,11 @@ export default function GitHubRepos() {
           (r.owner ?? '').toLowerCase().includes(q) ||
           r.topics.some((t) => t.includes(q)),
       )
-      .sort((a, b) =>
-        sort === 'stars'
-          ? b.stargazers_count - a.stargazers_count || timeOf(b) - timeOf(a)
-          : timeOf(b) - timeOf(a),
+      .sort(
+        (a, b) =>
+          listedLast(a) - listedLast(b) ||
+          (sort === 'stars' && b.stargazers_count - a.stargazers_count) ||
+          timeOf(b) - timeOf(a),
       );
   }, [repos, query, language, visibility, sort]);
 
