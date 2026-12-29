@@ -103,7 +103,7 @@ export const projects = [
   {
     id: 'arana-spices',
     title: 'ARANA SPICES — Ceylon Spice Catalogue',
-    context: 'Live product — small business',
+    context: 'Live product — private repository',
     role: 'Full-stack development',
     featured: false,
     categories: ['web'],
@@ -119,7 +119,7 @@ export const projects = [
   {
     id: 'flora-bloom',
     title: 'Flora Bloom — Plant & Gift Store',
-    context: 'Live product — small business',
+    context: 'Live product — private repository',
     role: 'Full-stack development',
     featured: false,
     categories: ['web'],
@@ -135,7 +135,7 @@ export const projects = [
   {
     id: 'signaltrail',
     title: 'SignalTrail — Telemetry Comparison',
-    context: 'Live product — data dashboard',
+    context: 'Live product — private repository',
     role: 'Design & development',
     featured: false,
     categories: ['web', 'mobile'],
@@ -367,6 +367,7 @@ export const projects = [
     points: [],
     stats: [],
     tech: ['React', 'JavaScript', 'Laravel', 'PHP', 'MySQL'],
+    repoUrl: 'https://github.com/PulasthiTharaka/Gurukula-Exam-Management-System',
   },
   {
     id: 'property-management',
@@ -379,5 +380,6 @@ export const projects = [
     points: [],
     stats: [],
     tech: ['Java', 'JSP', 'Servlets', 'MySQL'],
+    repoUrl: 'https://github.com/PulasthiTharaka/Property_Management_System',
   },
 ];
