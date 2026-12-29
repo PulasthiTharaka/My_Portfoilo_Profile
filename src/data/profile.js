@@ -25,7 +25,7 @@ export const profile = {
   tagline:
     'I build and maintain enterprise applications, APIs and SQL databases that keep high-volume sales and production operations running.',
   about:
-    'Senior Software Engineer with strong software development, project management, and team leadership experience including guiding interns and coordinating project tasks and releases. Proven track record building and maintaining enterprise applications and databases while handling UAT, troubleshooting, issue escalation, and operational reliability. Adaptable and ready to bring strong engineering, coordination, and governance-aligned support skills into a banking IT application environment.',
+    'Senior Software Engineer with 4+ years of experience building and maintaining enterprise applications, APIs and SQL databases for high-volume sales and production operations. Experienced in technical design, release coordination, UAT and production support, and in mentoring junior engineers and interns.',
   // Short facts shown under the About text.
   facts: [
     { icon: 'mapPin', text: shortLocation },
