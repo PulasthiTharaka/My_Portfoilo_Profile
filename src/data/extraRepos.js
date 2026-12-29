@@ -50,14 +50,6 @@ export const extraRepos = [
     visibility: 'private',
   },
   {
-    id: 'private-property',
-    name: 'Property Management System',
-    owner: 'PulasthiTharaka',
-    description: 'Client-server property management system — Java, JSP, Servlets and MySQL.',
-    language: 'Java',
-    visibility: 'private',
-  },
-  {
     id: 'private-signaltrail',
     name: 'SIGNAL_TRAIL-Telemetry-And-Cleaning-Application',
     owner: 'PulasthiTharaka',
@@ -103,14 +95,6 @@ export const extraRepos = [
     owner: 'PulasthiTharaka',
     description: 'PHP and MySQL construction company site used to practise security fixes, including Google OAuth sign-in.',
     language: 'PHP',
-    visibility: 'private',
-  },
-  {
-    id: 'private-road',
-    name: 'Road_Management_System',
-    owner: 'PulasthiTharaka',
-    description: 'Two-page static website for a road construction company, built with HTML, CSS and JavaScript.',
-    language: 'HTML',
     visibility: 'private',
   },
 ];
