@@ -12,7 +12,7 @@ export default function Skills() {
           id="skills-title"
           eyebrow="Skills"
           title="Tools and technologies"
-          subtitle="What I use day to day to build and run enterprise systems."
+          subtitle="Technologies I have used in enterprise work and in my own projects."
         />
 
         <ul className="skills__grid">
