@@ -56,7 +56,7 @@ export const socials = [
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/pulasthi-tharaka-2a44581a7',
+    href: 'https://www.linkedin.com/in/pulasthi-gunasekara-2a44581a7',
     icon: 'linkedin',
   },
   { id: 'medium', label: 'Medium blog', href: 'https://medium.com/@pulasthith99', icon: 'medium' },
