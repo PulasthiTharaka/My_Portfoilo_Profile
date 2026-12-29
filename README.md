@@ -22,7 +22,7 @@ A single-page React site: hero, about, experience timeline, projects, skills, a 
 - **Five colour themes:** Crimson Obsidian (default), Cyber Slate, Emerald Dark, Aurora Violet and Minimal Light. The choice is saved in `localStorage`, follows you across open tabs, and is applied before first paint so the page never flashes the wrong colours. First-time visitors whose system is set to light mode get Minimal Light.
 - **Top scroll-progress bar** and a **floating frosted-glass navbar** that highlights the section you're reading, plus a full-screen mobile menu.
 - **Hero** with a typing animation of roles and *View Projects / Download CV / Contact Me* buttons.
-- **About** with key stats and a Dual-AI engineering workflow highlight (Claude + Gemini).
+- **About** with key stats and quick facts.
 - **Experience timeline**, **text-focused project cards** with category filters (Enterprise, Cloud & Backend, Mobile, Web, Research) role badges, and links to the live app and source code where they are public. **Grouped skill badges**.
 - **GitHub section:** public repositories load live from the GitHub API (cached in `localStorage` for 30 minutes, with a bundled snapshot fallback if GitHub is unreachable or rate-limited). Team, organization and private projects from `extraRepos.js` are listed alongside them. Forked team projects are labelled. Private entries have **no link**, so visitors never see private code or hit a 404. Filters: search, Public / Private & Org, language, and sorting.
 - **Academic background** plus **Licenses & certifications**.
@@ -88,7 +88,7 @@ my-cv/
     ├── main.jsx, App.jsx
     ├── styles/                # themes.css (colour variables), global.css (reset, buttons, cards, print)
     ├── data/                  # ALL content lives here
-    │   ├── profile.js         # name, title, contacts, about, AI workflow text, social links
+    │   ├── profile.js         # name, title, contacts, about, social links
     │   ├── navigation.js      # menu items (desktop + mobile)
     │   ├── experience.js, projects.js, skills.js, education.js, certifications.js
     │   ├── extraRepos.js      # team/org and private repos for the GitHub section

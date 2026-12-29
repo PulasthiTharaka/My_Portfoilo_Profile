@@ -44,23 +44,6 @@ export default function About() {
             {profile.about}
           </Reveal>
 
-          <Reveal className="about__ai" delay={110}>
-            <span className="about__ai-icon" aria-hidden="true">
-              <Icon name="sparkle" size={20} />
-            </span>
-            <div>
-              <p className="about__ai-title">{profile.aiWorkflow.title}</p>
-              <p className="about__ai-text">{profile.aiWorkflow.text}</p>
-              <ul className="about__ai-tools">
-                {profile.aiWorkflow.tools.map((t) => (
-                  <li key={t.name}>
-                    <strong>{t.name}</strong> for {t.use}.
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-
           <Reveal as="ul" className="about__facts" delay={140}>
             {profile.facts.map((f) => (
               <li key={f.text}>

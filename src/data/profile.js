@@ -26,14 +26,6 @@ export const profile = {
     'I build and maintain enterprise applications, APIs and SQL databases that keep high-volume sales and production operations running.',
   about:
     'Senior Software Engineer with strong software development, project management, and team leadership experience including guiding interns and coordinating project tasks and releases. Proven track record building and maintaining enterprise applications and databases while handling UAT, troubleshooting, issue escalation, and operational reliability. Adaptable and ready to bring strong engineering, coordination, and governance-aligned support skills into a banking IT application environment.',
-  aiWorkflow: {
-    title: 'Dual-AI engineering workflow',
-    text: 'I pair two AI assistants to deliver higher-quality software faster.',
-    tools: [
-      { name: 'Claude', use: 'repository edits, automated testing, refactoring and deployments' },
-      { name: 'Gemini', use: 'architecture planning, SQL debugging, prompt crafting and technical documentation' },
-    ],
-  },
   // Short facts shown under the About text.
   facts: [
     { icon: 'mapPin', text: shortLocation },
