@@ -150,19 +150,20 @@ export const projects = [
   },
   {
     id: 'aura-suite',
-    title: 'AURA Enterprise Application Suite',
-    context: 'Enterprise mobile / web / cloud integration — CBL Group',
+    title: 'AURA — Sales Force Automation Platform',
+    context: 'Revamp of CBL Focus — CBL Group',
     role: 'Backend, database & release support',
     featured: false,
     categories: ['enterprise', 'cloud', 'mobile', 'web'],
     summary:
-      'Contributing to the AURA suite of enterprise applications across mobile, web and cloud integration.',
+      'The next generation of the CBL Focus sales platform, across web, mobile and cloud.',
     points: [
-      'Backend services and database engineering for AURA applications.',
+      'Backend services and database engineering with NestJS and Microsoft SQL Server.',
+      'Event-driven integration with Azure Functions and Azure Service Bus topics, with Azure Blob Storage.',
       'Testing, UAT coordination and production support.',
     ],
     stats: [],
-    tech: ['Mobile', 'Web', 'Cloud integration', 'Backend services', 'Database engineering', 'UAT'],
+    tech: ['NestJS', 'Next.js', 'TypeScript', 'Node.js', 'MSSQL', 'Azure Functions', 'Azure Service Bus', 'Azure Blob Storage'],
   },
   {
     id: 'cbl-connect-api',
