@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-29T18:31:56.789Z",
+  "fetchedAt": "2026-12-29T19:30:44.655Z",
   "repos": [
     {
       "id": 1511600380,
@@ -57,7 +57,7 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "updated_at": "2026-12-28T18:09:42Z",
-      "pushed_at": "2026-12-29T16:13:43Z",
+      "pushed_at": "2026-12-29T18:43:07Z",
       "fork": false,
       "archived": false,
       "topics": [
@@ -66,28 +66,6 @@
         "react",
         "responsive-design",
         "vite"
-      ]
-    },
-    {
-      "id": 1512959473,
-      "name": "PulasthiTharaka",
-      "full_name": "PulasthiTharaka/PulasthiTharaka",
-      "description": "My GitHub profile: Senior Software Engineer building enterprise, web and mobile apps",
-      "html_url": "https://github.com/PulasthiTharaka/PulasthiTharaka",
-      "homepage": "https://portfolio-9b9f7.web.app",
-      "language": null,
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-26T20:51:13Z",
-      "pushed_at": "2026-12-29T16:03:57Z",
-      "fork": false,
-      "archived": false,
-      "topics": [
-        "full-stack",
-        "github-profile",
-        "portfolio",
-        "profile-readme",
-        "software-engineer"
       ]
     },
     {
@@ -101,7 +79,7 @@
       "stargazers_count": 0,
       "forks_count": 0,
       "updated_at": "2026-12-26T19:55:14Z",
-      "pushed_at": "2026-12-28T18:07:31Z",
+      "pushed_at": "2026-12-29T18:36:21Z",
       "fork": false,
       "archived": false,
       "topics": [
@@ -111,31 +89,6 @@
         "react",
         "tailwindcss",
         "vite"
-      ]
-    },
-    {
-      "id": 1512865022,
-      "name": "React-Native-Todo-App",
-      "full_name": "PulasthiTharaka/React-Native-Todo-App",
-      "description": "Simple to-do list app for Android and iOS built with React Native and hooks",
-      "html_url": "https://github.com/PulasthiTharaka/React-Native-Todo-App",
-      "homepage": null,
-      "language": "Java",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-26T18:08:34Z",
-      "pushed_at": "2026-12-26T19:53:48Z",
-      "fork": false,
-      "archived": false,
-      "topics": [
-        "android",
-        "ios",
-        "javascript",
-        "mobile-app",
-        "react",
-        "react-hooks",
-        "react-native",
-        "todo-app"
       ]
     },
     {

@@ -5,7 +5,8 @@ import SectionHeading from '../SectionHeading/SectionHeading';
 import Reveal from '../Reveal/Reveal';
 import Icon from '../Icon/Icon';
 import RepoCard from './RepoCard';
-import { extraRepos } from '../../data/extraRepos';
+import { extraRepos, excludedRepos } from '../../data/extraRepos';
+import { showcasedRepoNames } from '../../data/projects';
 import './GitHubRepos.css';
 
 const SOURCE_TEXT = {
@@ -36,6 +37,10 @@ const matchesVisibility = (repo, filter) =>
 const LISTED_LAST = new Set(['Temperature-Converter-Mobile-App']);
 const listedLast = (r) => Number(LISTED_LAST.has(r.name));
 
+// Repositories already shown as project cards, plus the ones that should never be listed.
+const hiddenNames = new Set([...showcasedRepoNames, ...excludedRepos.map((n) => n.toLowerCase())]);
+const isListed = (r) => !hiddenNames.has(r.name.toLowerCase());
+
 const timeOf = (r) => Date.parse(r.pushed_at ?? r.updated_at ?? '') || 0;
 
 export default function GitHubRepos() {
@@ -52,7 +57,7 @@ export default function GitHubRepos() {
     const extra = extraRepos
       .filter((r) => !(r.owner === profile.githubUser && liveNames.has(r.name.toLowerCase())))
       .map((r) => ({ stargazers_count: 0, forks_count: 0, topics: [], ...r }));
-    return [...live, ...extra];
+    return [...live, ...extra].filter(isListed);
   }, [liveRepos]);
 
   const visibilityCounts = useMemo(
@@ -98,8 +103,8 @@ export default function GitHubRepos() {
         <SectionHeading
           id="github-title"
           eyebrow="Open source"
-          title="GitHub repositories"
-          subtitle="Public repositories load live from GitHub, so new work appears automatically. Team, organization and private projects are listed too, without exposing private code."
+          title="More GitHub repositories"
+          subtitle="More of my work, beyond the projects above. Public repositories load live from GitHub, so new ones appear automatically. Private ones are listed without a link."
         />
 
         <Reveal className="github__toolbar">
@@ -166,7 +171,7 @@ export default function GitHubRepos() {
           <span className={`github__dot github__dot--${source}`} aria-hidden="true" />
           {loading ? 'Checking GitHub for updates…' : `${SOURCE_TEXT[source]} · updated ${timeAgo(updatedAt)}`}
           <span className="github__count">
-            {visible.length} of {repos.length} repositories
+            {visible.length} of {repos.length} additional repositories
           </span>
           <button type="button" className="github__refresh" onClick={refresh} disabled={loading} aria-label="Refresh from GitHub">
             <Icon name="refresh" size={15} className={loading ? 'is-spinning' : ''} />

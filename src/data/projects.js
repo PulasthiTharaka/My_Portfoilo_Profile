@@ -14,6 +14,8 @@ export const projectCategories = [
 //   role:    my part in it (shown as a badge)
 //   opensource category: the source code is public on GitHub (has a repoUrl).
 //   liveUrl / repoUrl: optional links. Only add repoUrl when the repository is public.
+//   repoName: name of a private repository (never linked).
+// Repositories named by repoUrl or repoName are left out of the GitHub section, so no project shows twice.
 export const projects = [
   {
     id: 'aura-suite',
@@ -23,9 +25,12 @@ export const projects = [
     featured: true,
     categories: ['enterprise', 'cloud', 'mobile', 'web'],
     summary:
-      'Backend services and databases for the next-generation version of CBL Focus across web, mobile, and cloud. Event-driven workflows using Azure Service Bus topics, Azure Functions, and Blob Storage, integrated with SAP ERP while supporting UAT, releases, and production stability.',
+      'The next-generation, improved revamp of CBL Focus. It carries forward and modernizes the same large-scale ecosystem of 10+ mobile apps and 6+ web platforms with a better architecture and cloud-native, event-driven workflows using Azure Service Bus topics, Azure Functions, and Blob Storage, integrated with SAP ERP. My work covers backend services and databases, UAT, releases, and production stability.',
     points: [],
-    stats: [],
+    stats: [
+      { value: '10+', label: 'Mobile apps' },
+      { value: '6+', label: 'Web platforms' },
+    ],
     tech: [
       'NestJS', 'Next.js', 'TypeScript', 'Node.js', 'Microsoft SQL Server',
       'Azure Functions', 'Azure Service Bus', 'Azure Blob Storage',
@@ -59,11 +64,11 @@ export const projects = [
     featured: true,
     categories: ['enterprise', 'mobile', 'web'],
     summary:
-      'Built and maintained 3 mobile apps and 3 web systems digitizing factory operations with SAP ERP integration, optimized ER models, stored procedures, and triggers.',
+      'Built and maintained 1 mobile app and 1 web system digitizing factory operations with SAP ERP integration, optimized ER models, stored procedures, and triggers.',
     points: [],
     stats: [
-      { value: '3', label: 'Mobile apps' },
-      { value: '3', label: 'Web systems' },
+      { value: '1', label: 'Mobile app' },
+      { value: '1', label: 'Web system' },
     ],
     tech: ['PHP', 'Laravel', 'CodeIgniter', 'Android (Java)', 'PostgreSQL', 'SAP'],
   },
@@ -119,11 +124,12 @@ export const projects = [
     points: [],
     stats: [],
     tech: ['Python', 'Deep Learning', 'Machine Learning', 'Flask', 'Android'],
+    repoName: 'DeafConnect-Sinhala-Sign-Language-App',
   },
   {
     id: 'teamate',
-    title: 'TeaMate v4.6 — Office Tea Ordering',
-    context: 'Live product — office utilities',
+    title: 'TeaMate — Office Tea Ordering System',
+    context: 'Open source — office utilities',
     role: 'Full-stack development',
     featured: false,
     categories: ['opensource', 'web', 'cloud'],
@@ -139,7 +145,6 @@ export const projects = [
       { value: '3', label: 'User roles' },
     ],
     tech: ['React', 'Vite', 'Tailwind CSS', 'Firebase Auth', 'Firestore'],
-    liveUrl: 'https://tea-mate-1dac5.web.app',
     repoUrl: 'https://github.com/PulasthiTharaka/TeaMate-Office-Tea-Counting-System',
   },
   {
@@ -157,6 +162,7 @@ export const projects = [
     stats: [],
     tech: ['React', 'Vite', 'Firebase Hosting', 'Firestore', 'Firebase Auth', 'Cloudinary'],
     liveUrl: 'https://aranaproducts-7485c.web.app',
+    repoName: 'Arana_Products',
   },
   {
     id: 'flora-bloom',
@@ -173,6 +179,7 @@ export const projects = [
     stats: [],
     tech: ['React', 'Vite', 'Firebase', 'Cloudinary'],
     liveUrl: 'https://florabloom-e7e78.web.app',
+    repoName: 'Flora_Bloom_And_Craft_Store',
   },
   {
     id: 'signaltrail',
@@ -189,29 +196,7 @@ export const projects = [
     stats: [],
     tech: ['JavaScript', 'Leaflet', 'Android', 'Firebase Hosting'],
     liveUrl: 'https://common-4ffba.web.app',
-  },
-  {
-    id: 'cbl-connect-api',
-    title: 'CBL Connect — Distributor API Documentation',
-    context: 'API documentation & architecture — CBL Group',
-    role: 'API documentation & architecture',
-    featured: false,
-    categories: ['enterprise', 'cloud'],
-    summary: 'Complete technical documentation for the API that enterprise distributors integrate with.',
-    points: [
-      'Wrote the 44-page API documentation covering 24 endpoints.',
-      'Drew the system architecture diagrams in draw.io.',
-    ],
-    stats: [
-      { value: '24', label: 'Endpoints' },
-      { value: '44', label: 'Pages' },
-    ],
-    tech: [
-      'REST API',
-      'API documentation',
-      'draw.io',
-      'System architecture',
-    ],
+    repoName: 'SIGNAL_TRAIL-Telemetry-And-Cleaning-Application',
   },
   {
     id: 'azure-service-bus',
@@ -278,23 +263,6 @@ export const projects = [
     tech: ['SQL', 'PHP', 'Data transformation', 'Query optimisation'],
   },
   {
-    id: 'release-printing',
-    title: 'FOCUSV2 Thermal Printing & Production Releases',
-    context: 'Release management / support / printing — CBL Group',
-    role: 'Android printing & release support',
-    featured: false,
-    categories: ['enterprise', 'mobile'],
-    summary: 'Invoice and thermal receipt printing for the CBL FOCUSV2 Android app, from development to release checks.',
-    points: [
-      'Added TSPL2 thermal receipt printing for Xprinter XP-P323B and ZM04 mobile Bluetooth printers (v12.434).',
-      'Production change support and date-format release coordination.',
-      'Post-deployment regression checks, including reprinting and consistency verification.',
-      'Clear release communication with stakeholders.',
-    ],
-    stats: [],
-    tech: ['Android', 'TSPL2', 'Bluetooth printing', 'Release management', 'UAT', 'Regression testing'],
-  },
-  {
     id: 'db-dump-monitoring',
     title: 'DB Dump Monitoring System',
     context: 'Database operations — private repository',
@@ -311,6 +279,7 @@ export const projects = [
       'Monitoring',
       'Dashboard',
     ],
+    repoName: 'DB-Dump-Monitoring-System',
   },
   {
     id: 'supermarket-osgi',
@@ -339,19 +308,6 @@ export const projects = [
     stats: [],
     tech: ['Koa.js', 'Node.js', 'React', 'Bootstrap'],
     repoUrl: 'https://github.com/PulasthiTharaka/Koa-React-Posts-App',
-  },
-  {
-    id: 'react-native-todo',
-    title: 'React Native Todo App',
-    context: 'Open source — cross-platform mobile',
-    role: 'Mobile development',
-    featured: false,
-    categories: ['opensource', 'mobile'],
-    summary: 'Simple task app for Android and iOS, built with React Native function components and hooks.',
-    points: [],
-    stats: [],
-    tech: ['React Native', 'JavaScript', 'Jest'],
-    repoUrl: 'https://github.com/PulasthiTharaka/React-Native-Todo-App',
   },
   {
     id: 'hotel-reservation-db',
@@ -395,3 +351,10 @@ export const projects = [
     repoUrl: 'https://github.com/PulasthiTharaka/Property_Management_System',
   },
 ];
+
+const repoNameFromUrl = (url) => url.replace(/\/+$/, '').split('/').pop();
+
+// Lower-case names of every repository already covered by a project card.
+export const showcasedRepoNames = new Set(
+  projects.flatMap((p) => [p.repoUrl && repoNameFromUrl(p.repoUrl), p.repoName]).filter(Boolean).map((n) => n.toLowerCase()),
+);

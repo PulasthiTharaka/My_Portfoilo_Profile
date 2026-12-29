@@ -24,7 +24,8 @@ A single-page React site: hero, about, experience timeline, projects, skills, a 
 - **Hero** with a typing animation of roles and *View Projects / Download CV / Contact Me* buttons.
 - **About** with key stats and quick facts.
 - **Experience timeline**, **text-focused project cards** with a live search bar (title, description, technology), category filters (Enterprise, Open Source, Cloud & Backend, Mobile, Web, Research), role badges, and links to the live app and source code where they are public. **Grouped skill badges**.
-- **GitHub section:** public repositories load live from the GitHub API (cached in `localStorage` for 30 minutes, with a bundled snapshot fallback if GitHub is unreachable or rate-limited). Team, organization and private projects from `extraRepos.js` are listed alongside them. Forked team projects are labelled. Private entries have **no link**, so visitors never see private code or hit a 404. Filters: search, Public / Private & Org, language, and sorting.
+- **GitHub section:** public repositories load live from the GitHub API (cached in `localStorage` for 30 minutes, with a bundled snapshot fallback if GitHub is unreachable or rate-limited). Repositories that already have a project card are left out, so nothing shows twice. Other private or team projects from `extraRepos.js` are listed alongside them. Forked team projects are labelled. Private entries have **no link**, so visitors never see private code or hit a 404. Filters: search, Public / Private & Org, language, and sorting.
+- **Freelance banner** above the contact section, with *Start a project* and *Email me* buttons.
 - **Academic background** plus **Licenses & certifications**.
 - **Direct contact:** a short form that opens the visitor's own email app with the subject and message filled in (`mailto:`), a one-click **Copy email** button with "Copied!" feedback, and quick-action cards for email, GitHub, LinkedIn and the CV. No third-party email service and no API keys.
 - **Downloadable CV** served from `public/cv/`. This is a public copy: no phone number and no referee contact details.
@@ -39,7 +40,6 @@ A single-page React site: hero, about, experience timeline, projects, skills, a 
 
 | Product | What it is | Link |
 |---|---|---|
-| TeaMate | Office tea ordering and kitchen tracking in English, Sinhala and Tamil | https://tea-mate-1dac5.web.app |
 | ARANA SPICES | Ceylon cinnamon and spice catalogue with WhatsApp/Messenger ordering | https://aranaproducts-7485c.web.app |
 | Flora Bloom | Storefront and admin portal for plants, flowers and handmade accessories | https://florabloom-e7e78.web.app |
 | SignalTrail | Telemetry comparison dashboard with APK downloads | https://common-4ffba.web.app |
@@ -51,10 +51,9 @@ A single-page React site: hero, about, experience timeline, projects, skills, a 
 - [TeaMate](https://github.com/PulasthiTharaka/TeaMate-Office-Tea-Counting-System)
 - [Supermarket OSGi Microservices](https://github.com/PulasthiTharaka/Supermarket-OSGi-Microservices)
 - [Koa React Posts App](https://github.com/PulasthiTharaka/Koa-React-Posts-App)
-- [React Native Todo App](https://github.com/PulasthiTharaka/React-Native-Todo-App)
 - [Hotel Reservation Database](https://github.com/PulasthiTharaka/Hotel-Reservation-Database)
 
-**Enterprise (CBL Group):** CBL Focus, CBL Smart Factory, AURA, CBL Connect API documentation, Azure messaging and serverless, Android, database engineering, and thermal printing. Descriptions only; no source code or internal details.
+**Enterprise (CBL Group):** CBL Focus, CBL Smart Factory, AURA, Azure messaging and serverless, Android, and database engineering. Descriptions only; no source code or internal details.
 
 ## Tech stack
 
@@ -104,7 +103,9 @@ my-cv/
 
 Everything shown on the page comes from `src/data/`. To add a project, add an object to `projects.js` (optional `liveUrl` and `repoUrl` add the buttons; only set `repoUrl` for public repositories). To change your title or links, edit `profile.js`. You never need to touch the components for content changes.
 
-To list more private or organization repositories, add them to `extraRepos.js`. Use `visibility: 'org'` for public repos owned by a team-mate or organization (these get a link), and `visibility: 'private'` for private ones (no link is ever shown).
+To list more private or organization repositories, add them to `extraRepos.js`. Use `visibility: 'org'` for public repos owned by a team-mate or organization (these get a link), and `visibility: 'private'` for private ones (no link is ever shown). To hide a public repository, add its name to `excludedRepos` in the same file.
+
+A repository named in a project's `repoUrl` (or `repoName`, for private ones) is left out of the GitHub section automatically.
 
 ## Getting started
 

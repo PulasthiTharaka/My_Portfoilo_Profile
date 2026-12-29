@@ -29,13 +29,19 @@ export const profile = {
     { icon: 'briefcase', text: 'CBL Group since June 2022' },
     { icon: 'graduation', text: 'BSc (Hons) IT – SLIIT' },
   ],
-  // Facts shown as small stat cards in the About section (all from the CV).
+  // Facts shown as small stat cards in the About section.
   highlights: [
     { value: '4+', label: 'Years of experience', detail: 'Intern → Senior at CBL Group' },
     { value: '10+', label: 'Mobile apps managed', detail: 'CBL Focus' },
     { value: '6+', label: 'Web platforms managed', detail: 'CBL Focus' },
-    { value: '3', label: 'Mobile apps & 3 web systems', detail: 'CBL Smart Factory' },
+    { value: '1', label: 'Mobile app & 1 web system', detail: 'CBL Smart Factory' },
   ],
+  // Banner above the Contact section.
+  freelance: {
+    eyebrow: 'Open to freelance work',
+    title: 'Available for freelance & custom projects',
+    text: 'Beyond my full-time role, I build custom web, backend, and mobile solutions for businesses and individuals — delivered quickly and cost-effectively. From storefronts and admin portals to APIs and Android/Flutter apps, tell me what you need.',
+  },
   githubUser: 'PulasthiTharaka',
 };
 

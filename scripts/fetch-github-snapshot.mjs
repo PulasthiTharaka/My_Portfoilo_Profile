@@ -3,6 +3,7 @@
 // (offline, or rate-limited). Re-run it now and then:  npm run snapshot
 import { writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { excludedRepos } from '../src/data/extraRepos.js';
 
 const USER = 'PulasthiTharaka';
 const url = `https://api.github.com/users/${USER}/repos?sort=updated&per_page=100`;
@@ -17,7 +18,7 @@ if (!res.ok) {
 }
 
 const repos = (await res.json())
-  .filter((r) => !r.fork || r.description)
+  .filter((r) => (!r.fork || r.description) && !excludedRepos.includes(r.name))
   .map((r) => ({
     id: r.id,
     name: r.name,

@@ -31,6 +31,10 @@ export const experience = [
     role: 'Software Engineer Intern',
     period: 'June 2022 – Dec 2022',
     current: false,
-    points: [],
+    points: [
+      'Contributed to enterprise web and mobile application development, bug fixing, and SQL database updates under senior engineer guidance.',
+      'Assisted with testing, UAT support, data verification, and documentation for sales and internal operational systems.',
+      'Gained hands-on experience with CBL’s development workflows, Git version control, and production support processes.',
+    ],
   },
 ];

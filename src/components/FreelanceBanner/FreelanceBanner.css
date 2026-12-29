@@ -1,0 +1,94 @@
+.freelance {
+  padding-block: clamp(56px, 7vw, 88px);
+}
+
+.freelance__card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 28px;
+  padding: 36px 32px;
+  border: 1px solid rgba(var(--accent-rgb), 0.4);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(120deg, rgba(var(--accent-rgb), 0.1), transparent 45%), var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.freelance__icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--accent-strong), color-mix(in srgb, var(--accent-strong) 55%, var(--accent-2)));
+  box-shadow: 0 12px 28px -12px rgba(var(--accent-rgb), 0.7);
+  color: var(--on-accent);
+}
+
+.freelance__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 12px 4px 10px;
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  border-radius: 999px;
+  background: rgba(var(--accent-rgb), 0.08);
+  color: color-mix(in srgb, var(--accent) 72%, var(--text));
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.freelance__dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.18);
+}
+
+.freelance__title {
+  margin-top: 12px;
+  font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+  line-height: 1.25;
+}
+
+.freelance__text {
+  max-width: 62ch;
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.freelance__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 1080px) {
+  .freelance__card {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+  }
+  .freelance__actions {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .freelance__card {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 26px 22px;
+  }
+  .freelance__actions {
+    grid-column: 1;
+  }
+  .freelance__actions .btn {
+    flex: 1 1 100%;
+  }
+}
