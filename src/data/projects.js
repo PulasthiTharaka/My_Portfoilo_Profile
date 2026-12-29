@@ -1,6 +1,7 @@
 // Filter chips shown above the project list. "All" is added automatically.
 export const projectCategories = [
   { id: 'enterprise', label: 'Enterprise' },
+  { id: 'opensource', label: 'Open Source' },
   { id: 'cloud', label: 'Cloud & Backend' },
   { id: 'mobile', label: 'Mobile' },
   { id: 'web', label: 'Web' },
@@ -11,31 +12,43 @@ export const projectCategories = [
 // no internal hostnames, credentials or proprietary figures.
 //   context: where / what kind of work (shown as the small line above the title)
 //   role:    my part in it (shown as a badge)
+//   opensource category: the source code is public on GitHub (has a repoUrl).
 //   liveUrl / repoUrl: optional links. Only add repoUrl when the repository is public.
 export const projects = [
   {
+    id: 'aura-suite',
+    title: 'AURA — Sales Force Automation Platform (Revamp of CBL Focus)',
+    context: 'Next-generation CBL Focus — CBL Group',
+    role: 'Backend, database & release support',
+    featured: true,
+    categories: ['enterprise', 'cloud', 'mobile', 'web'],
+    summary:
+      'Backend services and databases for the next-generation version of CBL Focus across web, mobile, and cloud. Event-driven workflows using Azure Service Bus topics, Azure Functions, and Blob Storage, integrated with SAP ERP while supporting UAT, releases, and production stability.',
+    points: [],
+    stats: [],
+    tech: [
+      'NestJS', 'Next.js', 'TypeScript', 'Node.js', 'Microsoft SQL Server',
+      'Azure Functions', 'Azure Service Bus', 'Azure Blob Storage',
+    ],
+  },
+  {
     id: 'cbl-focus',
-    title: 'CBL Focus — Sales Automation',
-    context: 'Sri Lanka · India · Ghana — CBL Group',
+    title: 'CBL Focus — Sales Force Automation (Sri Lanka, India, Ghana)',
+    context: 'Sales platform — CBL Group',
     role: 'Database architecture & backend',
     featured: true,
     categories: ['enterprise', 'cloud', 'mobile', 'web'],
     summary:
-      'Large-scale sales automation platform covering the full sales process from production to customer delivery.',
-    points: [
-      'Managed database architecture and backend implementation across the platform.',
-      'Managed 10+ mobile apps and 6+ web platforms, plus integrated third-party apps.',
-      'Designed and built backend systems for Focus Main App, Target Automation, Incentive Automation, Asset Management and more.',
-      'Created and managed databases with advanced SQL functions, stored procedures, triggers and optimised schema designs.',
-    ],
+      'Database architecture and backend implementation spanning 10+ mobile apps and 6+ web platforms (Main App, Target Automation, Incentive Automation, Asset Management) with optimized SQL schemas, stored procedures, triggers, and bidirectional SAP ERP integration.',
+    points: [],
     stats: [
       { value: '10+', label: 'Mobile apps' },
       { value: '6+', label: 'Web platforms' },
       { value: '3', label: 'Countries' },
     ],
     tech: [
-      'Node.js', 'NestJS', 'Laravel', 'CodeIgniter', 'React.js', 'React Native', 'Next.js',
-      'PostgreSQL', 'MSSQL', 'RealmDB', 'Android (Java)', 'TypeScript', 'PHP',
+      'Node.js', 'NestJS', 'PHP', 'Laravel', 'CodeIgniter', 'React', 'Next.js',
+      'Android (Java)', 'PostgreSQL', 'Microsoft SQL Server', 'Realm',
     ],
   },
   {
@@ -45,30 +58,27 @@ export const projects = [
     role: 'Mobile, web & database engineering',
     featured: true,
     categories: ['enterprise', 'mobile', 'web'],
-    summary: 'Smart factory solution that manages processes and production operations.',
-    points: [
-      'Built and maintained 3 mobile applications and 3 web systems to digitise and optimise factory processes.',
-      'Designed and managed databases with SQL functions, stored procedures, triggers and optimised ER models.',
-    ],
+    summary:
+      'Built and maintained 3 mobile apps and 3 web systems digitizing factory operations with SAP ERP integration, optimized ER models, stored procedures, and triggers.',
+    points: [],
     stats: [
       { value: '3', label: 'Mobile apps' },
       { value: '3', label: 'Web systems' },
     ],
-    tech: ['CodeIgniter', 'Laravel', 'JavaScript', 'PHP', 'Android (Java)', 'PostgreSQL', 'RealmDB'],
+    tech: ['PHP', 'Laravel', 'CodeIgniter', 'Android (Java)', 'PostgreSQL', 'SAP'],
   },
   {
     id: 'codesentinel-ai',
-    title: 'CodeSentinel AI — Code Security Auditor',
+    title: 'CodeSentinel AI — Code Review & Security Scanner (Open Source)',
     context: 'Flagship open source — MIT licence',
     role: 'Creator & maintainer',
     featured: true,
-    categories: ['web', 'cloud'],
-    summary: 'Audits a whole codebase for security holes and cross-file bugs, then generates the tests to prove the fixes. Works free in Static Only mode, or with an AI provider.',
+    categories: ['opensource', 'cloud', 'web'],
+    summary:
+      'Web/CLI tool scanning codebases for OWASP Top 10:2025 flaws and cross-file bugs, generating UAT cases, k6 load tests, and PDF/Excel reports.',
     points: [
-      'Maps findings to the OWASP Top 10:2025, with a switch to 2021 and a reason for every status.',
-      'Scans a folder, ZIP, public GitHub repository or pasted snippet, from the web app or the command line.',
-      'Generates UAT cases, k6 load tests, API and browser tests, plus an architecture diagram.',
-      'Exports Excel and PDF reports. Supports Gemini, Groq, OpenRouter, Ollama and Anthropic.',
+      'Scans a folder, ZIP, public GitHub repository or pasted snippet.',
+      'Works free in Static Only mode, or with Gemini, Groq, OpenRouter, Ollama or Anthropic.',
     ],
     stats: [
       { value: '382', label: 'Passing tests' },
@@ -79,12 +89,44 @@ export const projects = [
     repoUrl: 'https://github.com/PulasthiTharaka/CodeSentinel-AI',
   },
   {
+    id: 'budget-management',
+    title: 'Budget Management System — Event & Trip Fund Management',
+    context: 'Personal project — public repository',
+    role: 'Design & development',
+    featured: true,
+    categories: ['opensource', 'cloud', 'web'],
+    summary:
+      'Layered .NET web app and REST API featuring five expense-split methods, minimal-transfer settlements, PDF/Excel reports, and automated GitHub Actions CI tests.',
+    points: [],
+    stats: [
+      { value: '5', label: 'Split methods' },
+    ],
+    tech: [
+      'C#', '.NET 10', 'ASP.NET Core', 'Blazor', 'Entity Framework Core',
+      'Microsoft SQL Server', 'xUnit', 'GitHub Actions',
+    ],
+    repoUrl: 'https://github.com/PulasthiTharaka/Budget-Management-System',
+  },
+  {
+    id: 'sinhala-sign-language',
+    title: 'Sinhala Voice to Sign Language Mobile App (Research, SLIIT)',
+    context: 'Final-year research project — SLIIT',
+    role: 'Voice-to-sign module',
+    featured: true,
+    categories: ['research', 'mobile'],
+    summary:
+      'Voice-to-sign module using a deep neural network and Flask API to translate spoken Sinhala sentences into sign language on Android.',
+    points: [],
+    stats: [],
+    tech: ['Python', 'Deep Learning', 'Machine Learning', 'Flask', 'Android'],
+  },
+  {
     id: 'teamate',
     title: 'TeaMate v4.6 — Office Tea Ordering',
     context: 'Live product — office utilities',
     role: 'Full-stack development',
-    featured: true,
-    categories: ['web', 'cloud'],
+    featured: false,
+    categories: ['opensource', 'web', 'cloud'],
     summary: 'Office tea-ordering and kitchen-tracking app. Staff order from their phones, and tea makers see exactly what to prepare on a live board.',
     points: [
       'Per-group order timelines: ordered, served and confirmed.',
@@ -149,23 +191,6 @@ export const projects = [
     liveUrl: 'https://common-4ffba.web.app',
   },
   {
-    id: 'aura-suite',
-    title: 'AURA — Sales Force Automation Platform',
-    context: 'Revamp of CBL Focus — CBL Group',
-    role: 'Backend, database & release support',
-    featured: false,
-    categories: ['enterprise', 'cloud', 'mobile', 'web'],
-    summary:
-      'The next generation of the CBL Focus sales platform, across web, mobile and cloud.',
-    points: [
-      'Backend services and database engineering with NestJS and Microsoft SQL Server.',
-      'Event-driven integration with Azure Functions and Azure Service Bus topics, with Azure Blob Storage.',
-      'Testing, UAT coordination and production support.',
-    ],
-    stats: [],
-    tech: ['NestJS', 'Next.js', 'TypeScript', 'Node.js', 'MSSQL', 'Azure Functions', 'Azure Service Bus', 'Azure Blob Storage'],
-  },
-  {
     id: 'cbl-connect-api',
     title: 'CBL Connect — Distributor API Documentation',
     context: 'API documentation & architecture — CBL Group',
@@ -186,7 +211,7 @@ export const projects = [
       'API documentation',
       'draw.io',
       'System architecture',
-    ]
+    ],
   },
   {
     id: 'azure-service-bus',
@@ -229,12 +254,12 @@ export const projects = [
     categories: ['mobile', 'enterprise'],
     summary: 'Developing, debugging and maintaining offline-first enterprise Android apps.',
     points: [
-      'Java, Android SDK and Gradle builds with RealmDB for offline data.',
+      'Java, Android SDK and Gradle builds with Realm for offline data.',
       'Date-based query optimisation and write-transaction troubleshooting.',
       'Translating SQL queries into equivalent Realm queries.',
     ],
     stats: [],
-    tech: ['Java', 'Android SDK', 'Gradle', 'RealmDB'],
+    tech: ['Java', 'Android SDK', 'Gradle', 'Realm'],
   },
   {
     id: 'db-php-backend',
@@ -285,7 +310,7 @@ export const projects = [
       'Database backups',
       'Monitoring',
       'Dashboard',
-    ]
+    ],
   },
   {
     id: 'supermarket-osgi',
@@ -293,9 +318,7 @@ export const projects = [
     context: 'Open source — modular Java',
     role: 'Java development',
     featured: false,
-    categories: [
-      'cloud',
-    ],
+    categories: ['opensource', 'cloud'],
     summary: 'Console supermarket split into independent OSGi services for grocery, bakery, meat and pharmacy.',
     points: [
       'Each section has a producer and a consumer bundle that can be started and stopped separately.',
@@ -310,7 +333,7 @@ export const projects = [
     context: 'Open source — full-stack web',
     role: 'Full-stack development',
     featured: false,
-    categories: ['web', 'cloud'],
+    categories: ['opensource', 'web', 'cloud'],
     summary: 'Full-stack app to create, view, edit and delete posts, with a Koa REST API and a React front end.',
     points: [],
     stats: [],
@@ -323,7 +346,7 @@ export const projects = [
     context: 'Open source — cross-platform mobile',
     role: 'Mobile development',
     featured: false,
-    categories: ['mobile'],
+    categories: ['opensource', 'mobile'],
     summary: 'Simple task app for Android and iOS, built with React Native function components and hooks.',
     points: [],
     stats: [],
@@ -336,7 +359,7 @@ export const projects = [
     context: 'Open source — relational database design',
     role: 'Database design',
     featured: false,
-    categories: ['cloud'],
+    categories: ['opensource', 'cloud'],
     summary: 'Relational database for hotel bookings: guests, rooms, halls, dining, services and payments.',
     points: [
       '11 tables linked by 10 foreign keys, with sample data and example queries.',
@@ -346,24 +369,12 @@ export const projects = [
     repoUrl: 'https://github.com/PulasthiTharaka/Hotel-Reservation-Database',
   },
   {
-    id: 'sinhala-sign-language',
-    title: 'Sinhala Voice to Sinhala Sign Language',
-    context: 'Research project — mobile application',
-    role: 'Research & development',
-    featured: false,
-    categories: ['research', 'mobile'],
-    summary: 'Research project: a mobile application that converts spoken Sinhala into Sinhala Sign Language.',
-    points: [],
-    stats: [],
-    tech: ['Machine Learning', 'Deep Learning', 'Python', 'Android Studio'],
-  },
-  {
     id: 'gurukula-tutoring',
     title: 'Tutoring Management System — “Gurukula”',
     context: 'University project — web application',
     role: 'Full-stack development',
     featured: false,
-    categories: ['web'],
+    categories: ['opensource', 'web'],
     summary: 'Tutoring management system with a React frontend, a Laravel backend and MySQL.',
     points: [],
     stats: [],
@@ -376,7 +387,7 @@ export const projects = [
     context: 'University project — client-server web application',
     role: 'Full-stack development',
     featured: false,
-    categories: ['web'],
+    categories: ['opensource', 'web'],
     summary: 'Property management system built with Java, JSP and Servlets on MySQL, using a client-server architecture.',
     points: [],
     stats: [],

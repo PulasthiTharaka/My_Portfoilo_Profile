@@ -1,4 +1,4 @@
-// `wide: true` makes a card span two columns on desktop.
+// Categories and order follow the CV. `wide: true` makes a card span two columns on desktop.
 export const skillGroups = [
   {
     id: 'languages',
@@ -19,14 +19,13 @@ export const skillGroups = [
   },
   {
     id: 'frameworks',
-    title: 'Frameworks & Libraries',
+    title: 'Frameworks',
     icon: 'layers',
     wide: true,
     items: [
       'Node.js',
       'NestJS',
       'Express.js',
-      'Koa.js',
       'React',
       'Next.js',
       'Laravel',
@@ -38,8 +37,18 @@ export const skillGroups = [
     ],
   },
   {
+    id: 'mobile',
+    title: 'Mobile Development',
+    icon: 'phone',
+    items: [
+      'Android (Java & Kotlin)',
+      'React Native',
+      'Flutter',
+    ],
+  },
+  {
     id: 'databases',
-    title: 'Databases',
+    title: 'Database Management',
     icon: 'database',
     wide: true,
     items: [
@@ -55,27 +64,6 @@ export const skillGroups = [
     note: 'Stored procedures, functions, triggers, ER & schema design',
   },
   {
-    id: 'mobile',
-    title: 'Mobile Development',
-    icon: 'phone',
-    items: [
-      'Android (Java & Kotlin)',
-      'React Native',
-      'Flutter',
-    ],
-  },
-  {
-    id: 'testing',
-    title: 'Testing & Quality',
-    icon: 'check',
-    items: [
-      'Vitest',
-      'xUnit',
-      'UAT & Release Management',
-      'OWASP Top 10:2025',
-    ],
-  },
-  {
     id: 'cloud',
     title: 'Cloud & DevOps',
     icon: 'cloud',
@@ -85,31 +73,52 @@ export const skillGroups = [
       'Azure Service Bus',
       'Azure Blob Storage',
       'Azure DevOps',
-      'Firebase (Hosting, Authentication)',
+      'Firebase',
       'Cloudinary',
       'Docker',
       'GitHub Actions',
       'Git',
       'GitHub',
     ],
-    note: 'Service Bus queues, topics & subscriptions',
   },
   {
     id: 'concepts',
-    title: 'Engineering & Concepts',
+    title: 'Concepts',
     icon: 'blueprint',
-    wide: true,
     items: [
       'REST APIs',
       'SOAP',
       'Microservices',
       'Event-Driven Integration',
       'Clean Architecture',
-      'MVC / MVP / MVVM',
+      'MVC',
+      'MVVM',
       'OOP',
       'Agile',
-      'TSPL2 Thermal Printing',
     ],
+  },
+  {
+    id: 'testing',
+    title: 'Testing & Quality',
+    icon: 'check',
+    items: [
+      'Vitest',
+      'xUnit',
+      'UAT and Release Management',
+      'OWASP Top 10',
+    ],
+  },
+  {
+    id: 'ai',
+    title: 'AI & Productivity',
+    icon: 'sparkle',
+    items: [
+      'Code Generation',
+      'Debugging',
+      'Code Reviews',
+      'Automated Documentation & Testing',
+    ],
+    note: 'AI-Assisted Development Workflows',
   },
   {
     id: 'soft',

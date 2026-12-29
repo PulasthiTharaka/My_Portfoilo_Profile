@@ -6,9 +6,11 @@ export const experience = [
     period: 'Dec 2024 – Present',
     current: true,
     points: [
-      'Architect, develop, and maintain large-scale enterprise sales and distribution platforms (Android/Java, PHP/CodeIgniter, PostgreSQL, SAP integrations) supporting high-volume operations.',
-      'Drive technical design, release deliverables, and task coordination across teams while mentoring junior engineers and interns on code quality and execution.',
-      'Lead production stability, UAT sign-offs, root-cause investigations, and compliance-aligned documentation.',
+      'Architect, develop, and maintain large-scale enterprise and sales-focused applications, APIs, and complex SQL databases (queries, stored procedures, functions, triggers) supporting high-volume business operations.',
+      'Manage project tasks, timelines, and release deliverables across teams while guiding and mentoring interns on tasks, code quality, and execution.',
+      'Oversee testing, User Acceptance Testing (UAT), bug fixes, and system updates, investigating issues thoroughly and escalating critical items with clear follow-up while maintaining reliability, documentation, and compliance alignment.',
+      'Built and maintained scalable web, mobile, and backend systems alongside relational databases for high-volume sales and operational workflows.',
+      'Collaborated with teams and end users on feature rollouts, UAT/testing, SQL/data troubleshooting, and ongoing system improvements.',
     ],
   },
   {
@@ -19,6 +21,7 @@ export const experience = [
     current: false,
     points: [
       'Built and maintained scalable web, mobile, and backend APIs alongside complex SQL databases (queries, stored procedures, functions, triggers) for high-volume sales workflows.',
+      'Implemented and supported integrations (such as SAP data syncs and mobile receipt printing workflows) to improve reliability and speed up field operations.',
       'Collaborated with cross-functional teams and field users on feature rollouts, UAT/testing, SQL/data troubleshooting, and ongoing system improvements.',
     ],
   },
@@ -26,11 +29,8 @@ export const experience = [
     id: 'cbl-intern',
     company: 'Ceylon Biscuits Limited (CBL Group)',
     role: 'Software Engineer Intern',
-    period: 'Jun 2022 – Dec 2022',
+    period: 'June 2022 – Dec 2022',
     current: false,
-    points: [
-      'Assisted senior engineers in developing, testing, and debugging enterprise web and mobile application features and backend APIs.',
-      'Wrote and optimized SQL queries and supported data verification, UAT execution, bug tracking, and technical documentation.',
-    ],
+    points: [],
   },
 ];

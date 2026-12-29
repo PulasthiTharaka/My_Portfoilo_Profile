@@ -103,7 +103,7 @@ export default function GitHubRepos() {
         />
 
         <Reveal className="github__toolbar">
-          <label className="github__search">
+          <label className="search-box">
             <Icon name="search" size={18} />
             <span className="visually-hidden">Search repositories</span>
             <input
@@ -182,7 +182,7 @@ export default function GitHubRepos() {
             ))}
           </ul>
         ) : (
-          <div className="github__empty card">
+          <div className="empty-state card">
             <Icon name="search" size={26} />
             <p>No repositories match your search.</p>
             <button

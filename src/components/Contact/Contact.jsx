@@ -92,7 +92,7 @@ export default function Contact() {
               Let’s build something <span className="text-gradient">reliable</span>
             </>
           }
-          subtitle="Have a role, project or question? Reach me directly by email, phone or WhatsApp."
+          subtitle="Have a role, project or question? Email me directly, or find me on LinkedIn and GitHub."
         />
 
         <div className="contact__grid">
@@ -128,24 +128,6 @@ export default function Contact() {
                   </span>
                   <span className="quick-card__label">Email</span>
                   <span className="quick-card__value">Open mail app</span>
-                </a>
-              </li>
-              <li>
-                <a href={profile.phoneHref} className="quick-card">
-                  <span className="quick-card__icon">
-                    <Icon name="phone" size={20} />
-                  </span>
-                  <span className="quick-card__label">Phone</span>
-                  <span className="quick-card__value">{profile.phone}</span>
-                </a>
-              </li>
-              <li>
-                <a href={profile.whatsappHref} target="_blank" rel="noopener noreferrer" className="quick-card">
-                  <span className="quick-card__icon quick-card__icon--whatsapp">
-                    <Icon name="whatsapp" size={20} />
-                  </span>
-                  <span className="quick-card__label">WhatsApp</span>
-                  <span className="quick-card__value">Chat now</span>
                 </a>
               </li>
               <li>

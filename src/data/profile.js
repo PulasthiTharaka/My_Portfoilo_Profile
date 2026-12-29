@@ -1,17 +1,14 @@
 // Single source of truth for personal details and links.
 // Content taken from the CV (Pulasthi Gunasekara.pdf).
 
-const shortLocation = 'Matara, Sri Lanka';
+const location = 'Matara, Sri Lanka';
 
 export const profile = {
   name: 'Pulasthi Gunasekara',
   firstName: 'Pulasthi',
   title: 'Senior Software Engineer',
   company: 'Ceylon Biscuits Limited (CBL Group)',
-  location: 'Matara, Sri Lanka',
-  shortLocation,
-  phone: 'REMOVED',
-  phoneHref: 'tel:REMOVED',
+  location,
   email: 'pulasthith99@gmail.com',
   cvUrl: '/cv/Pulasthi-Gunasekara-CV.pdf',
   cvFileName: 'Pulasthi-Gunasekara-CV.pdf',
@@ -25,20 +22,19 @@ export const profile = {
   tagline:
     'I build and maintain enterprise applications, APIs and SQL databases that keep high-volume sales and production operations running.',
   about:
-    'Senior Software Engineer with 4+ years of experience building and maintaining enterprise applications, APIs and SQL databases for high-volume sales and production operations. Experienced in technical design, release coordination, UAT and production support, and in mentoring junior engineers and interns.',
+    'Senior Software Engineer with 4+ years of experience building and maintaining enterprise applications, APIs, and SQL databases for high-volume sales and production operations. Experienced in technical design, release coordination, UAT and production support, and mentoring junior engineers and interns. Leverages modern AI-assisted development workflows to accelerate delivery, code reviews, and troubleshooting while maintaining code quality and security.',
   // Short facts shown under the About text.
   facts: [
-    { icon: 'mapPin', text: shortLocation },
+    { icon: 'mapPin', text: location },
     { icon: 'briefcase', text: 'CBL Group since June 2022' },
     { icon: 'graduation', text: 'BSc (Hons) IT – SLIIT' },
   ],
-  whatsappHref: 'https://wa.me/REMOVED',
   // Facts shown as small stat cards in the About section (all from the CV).
   highlights: [
-    { value: '4+', label: 'Years experience', detail: 'Intern → Senior at CBL Group' },
-    { value: '10+', label: 'Mobile apps managed', detail: 'CBL Focus sales automation' },
-    { value: '6+', label: 'Web platforms managed', detail: 'Across Sri Lanka, India & Ghana' },
-    { value: '3', label: 'Degrees & qualifications', detail: 'SLIIT · USJ · Rahula College' },
+    { value: '4+', label: 'Years of experience', detail: 'Intern → Senior at CBL Group' },
+    { value: '10+', label: 'Mobile apps managed', detail: 'CBL Focus' },
+    { value: '6+', label: 'Web platforms managed', detail: 'CBL Focus' },
+    { value: '3', label: 'Mobile apps & 3 web systems', detail: 'CBL Smart Factory' },
   ],
   githubUser: 'PulasthiTharaka',
 };
@@ -52,5 +48,4 @@ export const socials = [
     icon: 'linkedin',
   },
   { id: 'medium', label: 'Medium blog', href: 'https://medium.com/@pulasthith99', icon: 'medium' },
-  { id: 'whatsapp', label: 'WhatsApp', href: profile.whatsappHref, icon: 'whatsapp' },
 ];

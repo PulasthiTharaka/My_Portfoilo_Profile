@@ -1,8 +1,19 @@
+.projects__search {
+  display: flex;
+  margin-bottom: 16px;
+}
+
 .projects__filters {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 36px;
+  margin-bottom: 18px;
+}
+
+.projects__count {
+  margin-bottom: 20px;
+  color: var(--text-muted);
+  font-size: 13.5px;
 }
 
 .projects__grid {
@@ -18,6 +29,10 @@
 
 .projects__item--featured {
   grid-column: span 3;
+}
+
+.projects__item--full {
+  grid-column: 1 / -1;
 }
 
 /* ---------- Text-only card ---------- */
@@ -234,6 +249,9 @@
   .projects__item,
   .projects__item--featured {
     grid-column: span 1;
+  }
+  .projects__item--full {
+    grid-column: 1 / -1;
   }
 }
 

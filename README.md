@@ -23,11 +23,11 @@ A single-page React site: hero, about, experience timeline, projects, skills, a 
 - **Top scroll-progress bar** and a **floating frosted-glass navbar** that highlights the section you're reading, plus a full-screen mobile menu.
 - **Hero** with a typing animation of roles and *View Projects / Download CV / Contact Me* buttons.
 - **About** with key stats and quick facts.
-- **Experience timeline**, **text-focused project cards** with category filters (Enterprise, Cloud & Backend, Mobile, Web, Research) role badges, and links to the live app and source code where they are public. **Grouped skill badges**.
+- **Experience timeline**, **text-focused project cards** with a live search bar (title, description, technology), category filters (Enterprise, Open Source, Cloud & Backend, Mobile, Web, Research), role badges, and links to the live app and source code where they are public. **Grouped skill badges**.
 - **GitHub section:** public repositories load live from the GitHub API (cached in `localStorage` for 30 minutes, with a bundled snapshot fallback if GitHub is unreachable or rate-limited). Team, organization and private projects from `extraRepos.js` are listed alongside them. Forked team projects are labelled. Private entries have **no link**, so visitors never see private code or hit a 404. Filters: search, Public / Private & Org, language, and sorting.
 - **Academic background** plus **Licenses & certifications**.
-- **Direct contact:** a short form that opens the visitor's own email app with the subject and message filled in (`mailto:`), a one-click **Copy email** button with "Copied!" feedback, and quick-action cards for email, phone, WhatsApp, GitHub, LinkedIn and the CV. No third-party email service and no API keys.
-- **Downloadable CV** served from `public/cv/`.
+- **Direct contact:** a short form that opens the visitor's own email app with the subject and message filled in (`mailto:`), a one-click **Copy email** button with "Copied!" feedback, and quick-action cards for email, GitHub, LinkedIn and the CV. No third-party email service and no API keys.
+- **Downloadable CV** served from `public/cv/`. This is a public copy: no phone number and no referee contact details.
 - **Print-friendly:** printing the page gives a clean, ink-friendly one-column CV.
 - Accessibility: semantic landmarks, skip link, alt text, labelled icon links, keyboard-friendly menus, visible focus rings, and respect for "reduce motion".
 - Colour contrast of at least 4.5:1 for body text in all five themes.
@@ -47,6 +47,7 @@ A single-page React site: hero, about, experience timeline, projects, skills, a 
 **Open source**
 
 - [CodeSentinel AI](https://github.com/PulasthiTharaka/CodeSentinel-AI): code security auditor and test-pack generator (flagship)
+- [Budget Management System](https://github.com/PulasthiTharaka/Budget-Management-System): event and trip fund manager in .NET 10 and Blazor
 - [TeaMate](https://github.com/PulasthiTharaka/TeaMate-Office-Tea-Counting-System)
 - [Supermarket OSGi Microservices](https://github.com/PulasthiTharaka/Supermarket-OSGi-Microservices)
 - [Koa React Posts App](https://github.com/PulasthiTharaka/Koa-React-Posts-App)

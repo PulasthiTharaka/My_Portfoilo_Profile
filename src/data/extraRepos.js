@@ -38,7 +38,7 @@ export const extraRepos = [
     name: 'DB-Dump-Monitoring-System',
     owner: 'PulasthiTharaka',
     description: 'Dashboard that monitors nightly database backups, for operational reliability and backup verification.',
-    language: null,
+    language: 'TypeScript',
     visibility: 'private',
   },
   {

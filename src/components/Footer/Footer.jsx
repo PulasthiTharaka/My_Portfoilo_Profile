@@ -12,7 +12,7 @@ export default function Footer() {
             {profile.name}
             <span className="text-accent">.</span>
           </a>
-          <p className="footer__tagline">{profile.title} · {profile.shortLocation}</p>
+          <p className="footer__tagline">{profile.title} · {profile.location}</p>
         </div>
 
         <nav aria-label="Footer">
