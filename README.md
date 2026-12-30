@@ -49,6 +49,7 @@ A single-page React site: hero, about, experience timeline, projects, skills, a 
 
 - [CodeSentinel AI](https://github.com/PulasthiTharaka/CodeSentinel-AI): code security auditor and test-pack generator (flagship)
 - [Budget Management System](https://github.com/PulasthiTharaka/Budget-Management-System): event and trip fund manager in .NET 10 and Blazor
+- [TeaMate](https://github.com/PulasthiTharaka/TeaMate-Office-Tea-Counting-System): office tea ordering system with a live kitchen board
 - [Supermarket OSGi Microservices](https://github.com/PulasthiTharaka/Supermarket-OSGi-Microservices)
 - [Koa React Posts App](https://github.com/PulasthiTharaka/Koa-React-Posts-App)
 - [Hotel Reservation Database](https://github.com/PulasthiTharaka/Hotel-Reservation-Database)
