@@ -64,7 +64,7 @@ export const projects = [
     featured: true,
     categories: ['enterprise', 'mobile', 'web'],
     summary:
-      'Digitized factory production operations with integrated mobile and web systems, SAP ERP synchronization, optimized ER models, stored procedures, and triggers.',
+      'Digitized factory production operations with 3 mobile apps and 3 web systems, featuring SAP ERP integration, optimized ER models, stored procedures, and triggers.',
     points: [],
     stats: [],
     tech: ['PHP', 'Laravel', 'CodeIgniter', 'Android (Java)', 'PostgreSQL', 'SAP'],
