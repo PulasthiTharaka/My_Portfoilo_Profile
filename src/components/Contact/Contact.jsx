@@ -6,7 +6,8 @@ import Icon from '../Icon/Icon';
 import contactImg from '../../assets/profile/profile-casual.jpg';
 import './Contact.css';
 
-const EMPTY = { name: '', subject: '', message: '' };
+const EMPTY = { name: '', email: '', subject: '', message: '' };
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const github = socials.find((s) => s.id === 'github');
 const linkedin = socials.find((s) => s.id === 'linkedin');
@@ -14,17 +15,17 @@ const linkedin = socials.find((s) => s.id === 'linkedin');
 function validate(values) {
   const errors = {};
   if (values.name.trim().length < 2) errors.name = 'Please enter your name.';
+  if (values.email.trim() && !EMAIL_PATTERN.test(values.email.trim())) errors.email = 'Please check this email address.';
   if (values.subject.trim().length < 3) errors.subject = 'Please add a short subject.';
   if (values.message.trim().length < 10) errors.message = 'Your message should be at least 10 characters.';
   return errors;
 }
 
-// encodeURIComponent keeps spaces as %20 and line breaks as %0A, which every mail app understands.
-function buildMailto({ name = '', subject = '', message = '' } = {}) {
-  const parts = [`subject=${encodeURIComponent(subject.trim() || 'Hello from your portfolio')}`];
-  const body = [message.trim(), name.trim() && `— ${name.trim()}`].filter(Boolean).join('\n\n');
-  if (body) parts.push(`body=${encodeURIComponent(body)}`);
-  return `mailto:${profile.email}?${parts.join('&')}`;
+// Spaces become %20 and line breaks %0D%0A, the format the mailto standard (RFC 6068) asks for.
+function buildMailto({ name, email, subject, message }) {
+  const signature = [`— ${name.trim()}`, email.trim()].filter(Boolean).join('\n');
+  const body = `${message.trim()}\n\n${signature}`.replace(/\r?\n/g, '\r\n');
+  return `mailto:${profile.email}?subject=${encodeURIComponent(subject.trim())}&body=${encodeURIComponent(body)}`;
 }
 
 export default function Contact() {
@@ -32,7 +33,8 @@ export default function Contact() {
   const [touched, setTouched] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [opened, setOpened] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState('idle'); // idle | copied | failed
+  const copied = copyState === 'copied';
   const copyTimer = useRef(null);
 
   useEffect(() => () => clearTimeout(copyTimer.current), []);
@@ -48,6 +50,7 @@ export default function Contact() {
   const onBlur = (e) => setTouched((t) => ({ ...t, [e.target.name]: true }));
 
   const copyEmail = async () => {
+    let ok = true;
     try {
       await navigator.clipboard.writeText(profile.email);
     } catch {
@@ -59,12 +62,12 @@ export default function Contact() {
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
-      document.execCommand('copy');
+      ok = document.execCommand('copy');
       ta.remove();
     }
-    setCopied(true);
+    setCopyState(ok ? 'copied' : 'failed');
     clearTimeout(copyTimer.current);
-    copyTimer.current = setTimeout(() => setCopied(false), 2200);
+    copyTimer.current = setTimeout(() => setCopyState('idle'), ok ? 2200 : 6000);
   };
 
   const onSubmit = (e) => {
@@ -181,7 +184,7 @@ export default function Contact() {
                   name="name"
                   type="text"
                   autoComplete="name"
-                  placeholder="Jane Perera"
+                  placeholder="Your name"
                   value={values.name}
                   onChange={onChange}
                   onBlur={onBlur}
@@ -195,13 +198,35 @@ export default function Contact() {
                 )}
               </div>
 
+              <div className={fieldClass('email')}>
+                <label htmlFor="contact-email">
+                  Your email <span className="form__optional">(optional)</span>
+                </label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  value={values.email}
+                  onChange={onChange}
+                  onBlur={onBlur}
+                  {...errorProps('email')}
+                />
+                {showError('email') && (
+                  <p className="form__error" id="contact-email-error">
+                    {errors.email}
+                  </p>
+                )}
+              </div>
+
               <div className={fieldClass('subject')}>
                 <label htmlFor="contact-subject">Subject</label>
                 <input
                   id="contact-subject"
                   name="subject"
                   type="text"
-                  placeholder="Senior engineer role at …"
+                  placeholder="Project inquiry / Role opportunity"
                   value={values.subject}
                   onChange={onChange}
                   onBlur={onBlur}
@@ -221,7 +246,8 @@ export default function Contact() {
                   id="contact-message"
                   name="message"
                   rows="6"
-                  placeholder="Tell me a little about the role or project…"
+                  placeholder="Tell me about your project or opportunity..."
+                  maxLength={1500}
                   value={values.message}
                   onChange={onChange}
                   onBlur={onBlur}
@@ -270,11 +296,17 @@ export default function Contact() {
         </div>
       </div>
 
-      <div className={`toast ${copied ? 'is-visible' : ''}`} role="status" aria-live="polite">
+      <div className={`toast ${copyState !== 'idle' ? 'is-visible' : ''}`} role="status" aria-live="polite">
         {copied && (
           <>
             <Icon name="check" size={16} />
             Copied! {profile.email}
+          </>
+        )}
+        {copyState === 'failed' && (
+          <>
+            <Icon name="alert" size={16} />
+            Couldn’t copy. My email is {profile.email}
           </>
         )}
       </div>

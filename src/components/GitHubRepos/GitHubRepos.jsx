@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { profile } from '../../data/profile';
 import useGithubRepos from '../../hooks/useGithubRepos';
+import useFadeOnChange from '../../hooks/useFadeOnChange';
 import SectionHeading from '../SectionHeading/SectionHeading';
 import Reveal from '../Reveal/Reveal';
 import Icon from '../Icon/Icon';
@@ -49,6 +50,7 @@ export default function GitHubRepos() {
   const [language, setLanguage] = useState('all');
   const [visibility, setVisibility] = useState('all');
   const [sort, setSort] = useState('updated');
+  const resultsRef = useFadeOnChange(`${visibility}|${language}|${sort}`);
 
   // Live public repos + curated team/org and private entries (skipping any that went public since).
   const repos = useMemo(() => {
@@ -178,31 +180,33 @@ export default function GitHubRepos() {
           </button>
         </div>
 
-        {visible.length ? (
-          <ul className="github__grid">
-            {visible.map((repo, i) => (
-              <Reveal as="li" key={repo.id} delay={(i % 3) * 60} className="github__item">
-                <RepoCard repo={repo} />
-              </Reveal>
-            ))}
-          </ul>
-        ) : (
-          <div className="empty-state card">
-            <Icon name="search" size={26} />
-            <p>No repositories match your search.</p>
-            <button
-              type="button"
-              className="btn btn--ghost btn--sm"
-              onClick={() => {
-                setQuery('');
-                setLanguage('all');
-                setVisibility('all');
-              }}
-            >
-              Clear filters
-            </button>
-          </div>
-        )}
+        <div ref={resultsRef}>
+          {visible.length ? (
+            <ul className="github__grid">
+              {visible.map((repo, i) => (
+                <Reveal as="li" key={repo.id} delay={(i % 3) * 60} className="github__item">
+                  <RepoCard repo={repo} />
+                </Reveal>
+              ))}
+            </ul>
+          ) : (
+            <div className="empty-state card">
+              <Icon name="search" size={26} />
+              <p>No repositories match your search.</p>
+              <button
+                type="button"
+                className="btn btn--ghost btn--sm"
+                onClick={() => {
+                  setQuery('');
+                  setLanguage('all');
+                  setVisibility('all');
+                }}
+              >
+                Clear filters
+              </button>
+            </div>
+          )}
+        </div>
 
         <div className="github__more">
           <a

@@ -6,11 +6,10 @@ export const experience = [
     period: 'Dec 2024 – Present',
     current: true,
     points: [
-      'Architect, develop, and maintain large-scale enterprise and sales-focused applications, APIs, and complex SQL databases (queries, stored procedures, functions, triggers) supporting high-volume business operations.',
-      'Manage project tasks, timelines, and release deliverables across teams while guiding and mentoring interns on tasks, code quality, and execution.',
-      'Oversee testing, User Acceptance Testing (UAT), bug fixes, and system updates, investigating issues thoroughly and escalating critical items with clear follow-up while maintaining reliability, documentation, and compliance alignment.',
-      'Built and maintained scalable web, mobile, and backend systems alongside relational databases for high-volume sales and operational workflows.',
-      'Collaborated with teams and end users on feature rollouts, UAT/testing, SQL/data troubleshooting, and ongoing system improvements.',
+      'Lead backend and database architecture for AURA (next-gen revamp of CBL Focus), designing event-driven microservices on Azure with two-way SAP ERP integration.',
+      'Drive technical reviews, UAT coordination, and production release management across enterprise sales and factory automation systems.',
+      'Architect and maintain high-volume PostgreSQL and MSSQL database schemas, optimizing complex queries and SAP data-sync pipelines for operations.',
+      'Mentor junior engineers and guide AI-assisted development and code-auditing workflows to improve delivery speed, security, and code quality.',
     ],
   },
   {
@@ -20,9 +19,9 @@ export const experience = [
     period: 'Jan 2023 – Dec 2024',
     current: false,
     points: [
-      'Built and maintained scalable web, mobile, and backend APIs alongside complex SQL databases (queries, stored procedures, functions, triggers) for high-volume sales workflows.',
-      'Implemented and supported integrations (such as SAP data syncs and mobile receipt printing workflows) to improve reliability and speed up field operations.',
-      'Collaborated with cross-functional teams and field users on feature rollouts, UAT/testing, SQL/data troubleshooting, and ongoing system improvements.',
+      'Built and maintained scalable web, mobile, and backend services across 10+ Android apps and 6+ web platforms for the CBL Focus Sales Force Automation ecosystem.',
+      'Developed Incentive Automation modules and REST APIs using PHP/CodeIgniter, Node.js, and Android (Java), integrating directly with SAP ERP data flows.',
+      'Collaborated with cross-functional teams, QA, and end users to gather requirements, deliver enhancements, and resolve production issues for CBL Focus and CBL Smart Factory.',
     ],
   },
   {

@@ -2,6 +2,7 @@ import { profile, socials } from '../../data/profile';
 import SectionHeading from '../SectionHeading/SectionHeading';
 import Reveal from '../Reveal/Reveal';
 import Icon from '../Icon/Icon';
+import CountUp from '../CountUp/CountUp';
 import aboutImg from '../../assets/profile/profile-about.jpg';
 import './About.css';
 
@@ -55,8 +56,8 @@ export default function About() {
 
           <ul className="about__stats">
             {profile.highlights.map((h, i) => (
-              <Reveal as="li" key={h.label} className="about__stat card" delay={180 + i * 70}>
-                <span className="about__stat-value text-gradient">{h.value}</span>
+              <Reveal as="li" key={h.label} className="about__stat card card--hover" delay={180 + i * 70}>
+                <CountUp value={h.value} className="about__stat-value text-gradient" />
                 <span className="about__stat-label">{h.label}</span>
                 <span className="about__stat-detail">{h.detail}</span>
               </Reveal>

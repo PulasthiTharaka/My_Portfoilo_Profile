@@ -9,7 +9,7 @@ export default function FreelanceBanner() {
   return (
     <aside className="freelance" aria-labelledby="freelance-title">
       <div className="container">
-        <Reveal className="freelance__card">
+        <Reveal className="freelance__card card card--hover">
           <span className="freelance__icon">
             <Icon name="rocket" size={26} />
           </span>

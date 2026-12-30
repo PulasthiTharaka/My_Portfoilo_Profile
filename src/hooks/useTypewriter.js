@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react';
-
-const prefersReducedMotion = () =>
-  typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { prefersReducedMotion } from '../utils/motion';
 
 /**
  * Types each word, pauses, deletes it, then moves to the next one, forever.

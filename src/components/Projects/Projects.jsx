@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { projects, projectCategories } from '../../data/projects';
+import useFadeOnChange from '../../hooks/useFadeOnChange';
 import SectionHeading from '../SectionHeading/SectionHeading';
 import Reveal from '../Reveal/Reveal';
 import Icon from '../Icon/Icon';
@@ -34,6 +35,7 @@ const matches = (project, term) => {
 export default function Projects() {
   const [filter, setFilter] = useState('all');
   const [query, setQuery] = useState('');
+  const resultsRef = useFadeOnChange(filter);
 
   // Every word typed has to match, in any order ("azure node" finds both).
   const visible = useMemo(() => {
@@ -99,23 +101,25 @@ export default function Projects() {
           Showing {visible.length} of {projects.length} projects
         </p>
 
-        {visible.length ? (
-          <ul className="projects__grid">
-            {visible.map((project, i) => (
-              <Reveal as="li" key={project.id} delay={(i % 3) * 80} className={itemClass(project)}>
-                <ProjectCard project={project} index={projects.indexOf(project)} />
-              </Reveal>
-            ))}
-          </ul>
-        ) : (
-          <div className="empty-state card">
-            <Icon name="search" size={26} />
-            <p>No projects match</p>
-            <button type="button" className="btn btn--ghost btn--sm" onClick={reset}>
-              Reset search and filters
-            </button>
-          </div>
-        )}
+        <div ref={resultsRef}>
+          {visible.length ? (
+            <ul className="projects__grid">
+              {visible.map((project, i) => (
+                <Reveal as="li" key={project.id} delay={(i % 3) * 80} className={itemClass(project)}>
+                  <ProjectCard project={project} index={projects.indexOf(project)} />
+                </Reveal>
+              ))}
+            </ul>
+          ) : (
+            <div className="empty-state card">
+              <Icon name="search" size={26} />
+              <p>No projects match</p>
+              <button type="button" className="btn btn--ghost btn--sm" onClick={reset}>
+                Reset search and filters
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );

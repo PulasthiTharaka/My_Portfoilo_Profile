@@ -9,7 +9,7 @@ export const education = [
   {
     id: 'usj',
     institution: 'University of Sri Jayewardenepura – Sri Lanka',
-    qualification: 'Bachelor of Science – Physical Sciences',
+    qualification: 'Bachelor of Science – Physical Science',
     detail: 'Computer Science, Statistics, Mathematics',
     period: '05/2021 – 05/2025',
   },

@@ -33,8 +33,7 @@ export const profile = {
   highlights: [
     { value: '4+', label: 'Years of experience', detail: 'Intern → Senior at CBL Group' },
     { value: '10+', label: 'Mobile apps managed', detail: 'CBL Focus' },
-    { value: '6+', label: 'Web platforms managed', detail: 'CBL Focus' },
-    { value: '1', label: 'Mobile app & 1 web system', detail: 'CBL Smart Factory' },
+    { value: '10+', label: 'Web platforms managed', detail: 'CBL Focus & Enterprise Systems' },
   ],
   // Banner above the Contact section.
   freelance: {

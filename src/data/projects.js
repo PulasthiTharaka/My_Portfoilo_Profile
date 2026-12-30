@@ -33,7 +33,7 @@ export const projects = [
     ],
     tech: [
       'NestJS', 'Next.js', 'TypeScript', 'Node.js', 'Microsoft SQL Server',
-      'Azure Functions', 'Azure Service Bus', 'Azure Blob Storage',
+      'Azure Functions', 'Azure Service Bus', 'Azure Blob Storage', 'SAP',
     ],
   },
   {
@@ -53,7 +53,7 @@ export const projects = [
     ],
     tech: [
       'Node.js', 'NestJS', 'PHP', 'Laravel', 'CodeIgniter', 'React', 'Next.js',
-      'Android (Java)', 'PostgreSQL', 'Microsoft SQL Server', 'Realm',
+      'Android (Java)', 'PostgreSQL', 'Microsoft SQL Server', 'Realm', 'SAP',
     ],
   },
   {
@@ -64,12 +64,9 @@ export const projects = [
     featured: true,
     categories: ['enterprise', 'mobile', 'web'],
     summary:
-      'Built and maintained 1 mobile app and 1 web system digitizing factory operations with SAP ERP integration, optimized ER models, stored procedures, and triggers.',
+      'Digitized factory production operations with integrated mobile and web systems, SAP ERP synchronization, optimized ER models, stored procedures, and triggers.',
     points: [],
-    stats: [
-      { value: '1', label: 'Mobile app' },
-      { value: '1', label: 'Web system' },
-    ],
+    stats: [],
     tech: ['PHP', 'Laravel', 'CodeIgniter', 'Android (Java)', 'PostgreSQL', 'SAP'],
   },
   {
@@ -90,7 +87,7 @@ export const projects = [
       { value: '5', label: 'AI providers' },
       { value: 'MIT', label: 'Licence' },
     ],
-    tech: ['TypeScript', 'React', 'Vite', 'Node.js', 'Express.js', 'Vitest', 'Firebase'],
+    tech: ['TypeScript', 'React', 'Node.js', 'Express', 'Tailwind CSS', 'Firebase'],
     repoUrl: 'https://github.com/PulasthiTharaka/CodeSentinel-AI',
   },
   {
@@ -106,10 +103,7 @@ export const projects = [
     stats: [
       { value: '5', label: 'Split methods' },
     ],
-    tech: [
-      'C#', '.NET 10', 'ASP.NET Core', 'Blazor', 'Entity Framework Core',
-      'Microsoft SQL Server', 'xUnit', 'GitHub Actions',
-    ],
+    tech: ['C#', '.NET 10', 'ASP.NET Core', 'Blazor', 'EF Core', 'SQL Server'],
     repoUrl: 'https://github.com/PulasthiTharaka/Budget-Management-System',
   },
   {
@@ -123,7 +117,7 @@ export const projects = [
       'Voice-to-sign module using a deep neural network and Flask API to translate spoken Sinhala sentences into sign language on Android.',
     points: [],
     stats: [],
-    tech: ['Python', 'Deep Learning', 'Machine Learning', 'Flask', 'Android'],
+    tech: ['Python', 'TensorFlow', 'Keras', 'Librosa', 'Flask', 'Android (Java)'],
     repoName: 'DeafConnect-Sinhala-Sign-Language-App',
   },
   {

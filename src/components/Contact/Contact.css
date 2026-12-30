@@ -211,6 +211,11 @@
   border-color: #ef4444;
 }
 
+.form__optional {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
 .form__error {
   color: color-mix(in srgb, #ef4444 75%, var(--text));
   font-size: 13px;
@@ -285,6 +290,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  width: max-content;
   max-width: calc(100% - 32px);
   padding: 11px 18px;
   border: 1px solid var(--border-strong);
@@ -293,7 +299,6 @@
   box-shadow: var(--shadow);
   font-size: 14px;
   font-weight: 500;
-  white-space: nowrap;
   opacity: 0;
   pointer-events: none;
   transform: translate(-50%, 16px);

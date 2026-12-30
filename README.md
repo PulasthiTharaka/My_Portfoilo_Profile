@@ -22,15 +22,16 @@ A single-page React site: hero, about, experience timeline, projects, skills, a 
 - **Five colour themes:** Crimson Obsidian (default), Cyber Slate, Emerald Dark, Aurora Violet and Minimal Light. The choice is saved in `localStorage`, follows you across open tabs, and is applied before first paint so the page never flashes the wrong colours. First-time visitors whose system is set to light mode get Minimal Light.
 - **Top scroll-progress bar** and a **floating frosted-glass navbar** that highlights the section you're reading, plus a full-screen mobile menu.
 - **Hero** with a typing animation of roles and *View Projects / Download CV / Contact Me* buttons.
-- **About** with key stats and quick facts.
+- **About** with count-up stats and quick facts.
 - **Experience timeline**, **text-focused project cards** with a live search bar (title, description, technology), category filters (Enterprise, Open Source, Cloud & Backend, Mobile, Web, Research), role badges, and links to the live app and source code where they are public. **Grouped skill badges**.
 - **GitHub section:** public repositories load live from the GitHub API (cached in `localStorage` for 30 minutes, with a bundled snapshot fallback if GitHub is unreachable or rate-limited). Repositories that already have a project card are left out, so nothing shows twice. Other private or team projects from `extraRepos.js` are listed alongside them. Forked team projects are labelled. Private entries have **no link**, so visitors never see private code or hit a 404. Filters: search, Public / Private & Org, language, and sorting.
 - **Freelance banner** above the contact section, with *Start a project* and *Email me* buttons.
 - **Academic background** plus **Licenses & certifications**.
-- **Direct contact:** a short form that opens the visitor's own email app with the subject and message filled in (`mailto:`), a one-click **Copy email** button with "Copied!" feedback, and quick-action cards for email, GitHub, LinkedIn and the CV. No third-party email service and no API keys.
+- **Direct contact:** a short form that opens the visitor's own email app with everything filled in (`mailto:`), a one-click **Copy email** button with "Copied!" feedback, and quick-action cards for email, GitHub, LinkedIn and the CV. No third-party email service and no API keys.
 - **Downloadable CV** served from `public/cv/`. This is a public copy: no phone number and no referee contact details.
 - **Print-friendly:** printing the page gives a clean, ink-friendly one-column CV.
 - Accessibility: semantic landmarks, skip link, alt text, labelled icon links, keyboard-friendly menus, visible focus rings, and respect for "reduce motion".
+- **Lightweight animations:** scroll reveals, hover lifts, count-up stats and filter fades, using CSS, `IntersectionObserver` and the Web Animations API. No animation library.
 - Colour contrast of at least 4.5:1 for body text in all five themes.
 - SEO: meta description, Open Graph and Twitter cards with a generated share image, JSON-LD `Person` data, sitemap, robots.txt and a web app manifest.
 

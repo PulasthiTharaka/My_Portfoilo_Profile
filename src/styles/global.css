@@ -234,18 +234,21 @@ h4 {
   color: var(--text-muted);
   font-size: 14px;
   font-weight: 500;
-  transition: all 0.2s ease;
+  transition: color 0.25s ease, background-color 0.3s ease, border-color 0.25s ease, box-shadow 0.3s ease,
+    transform 0.25s var(--ease);
 }
 
 .chip:hover {
   color: var(--text);
-  border-color: var(--border-strong);
+  border-color: rgba(var(--accent-rgb), 0.5);
+  transform: translateY(-1px);
 }
 
 .chip.is-active {
   color: var(--on-accent);
   background: var(--accent-strong);
   border-color: var(--accent);
+  box-shadow: 0 8px 20px -10px rgba(var(--accent-rgb), 0.7);
 }
 
 .chip__count {
@@ -325,21 +328,22 @@ h4 {
 .card--hover:hover {
   transform: translateY(-6px);
   border-color: rgba(var(--accent-rgb), 0.35);
-  box-shadow: var(--shadow), 0 0 0 1px rgba(var(--accent-rgb), 0.08);
+  box-shadow: var(--shadow), 0 16px 44px -26px rgba(var(--accent-rgb), 0.6);
 }
 
 /* ---------- Scroll reveal ---------- */
 
+/* Uses `translate`, not `transform`, so a revealed card can still have its own hover lift without the reveal delay. */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
-  transition-delay: var(--reveal-delay, 0ms);
+  translate: 0 24px;
+  transition: opacity 0.7s var(--ease) var(--reveal-delay, 0ms), translate 0.7s var(--ease) var(--reveal-delay, 0ms),
+    transform 0.35s var(--ease), border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: none;
+  translate: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -350,12 +354,24 @@ h4 {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
   .reveal {
     opacity: 1;
-    transform: none;
+    translate: none;
+  }
+  .card--hover:hover,
+  .btn:hover,
+  .chip:hover,
+  .icon-btn:hover,
+  .quick-card:hover,
+  .skill-card__badge:hover,
+  .about__media:hover .about__photo,
+  .freelance__card:hover .freelance__icon {
+    transform: none !important;
   }
 }
 
@@ -421,7 +437,7 @@ h4 {
   }
   .reveal {
     opacity: 1 !important;
-    transform: none !important;
+    translate: none !important;
   }
   .card,
   .quick-card {

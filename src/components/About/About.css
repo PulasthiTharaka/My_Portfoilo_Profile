@@ -107,7 +107,7 @@
 
 .about__stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 14px;
   margin-top: 36px;
 }
@@ -122,6 +122,7 @@
 .about__stat-value {
   font-size: 2rem;
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
   line-height: 1.1;
 }
 
@@ -150,9 +151,6 @@
   .about__inner {
     gap: 48px;
   }
-  .about__stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 @media (max-width: 860px) {
@@ -165,6 +163,27 @@
   }
   .about__card {
     right: -8px;
+  }
+}
+
+/* Three narrow columns would be cramped on phones: full-width rows with the number on the left. */
+@media (max-width: 560px) {
+  .about__stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .about__stat {
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    align-items: center;
+    column-gap: 12px;
+    padding: 16px 20px;
+  }
+  .about__stat-value {
+    grid-row: span 2;
+  }
+  .about__stat-label {
+    margin-top: 0;
   }
 }
 
