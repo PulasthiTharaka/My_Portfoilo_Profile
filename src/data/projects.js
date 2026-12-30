@@ -129,10 +129,10 @@ export const projects = [
   {
     id: 'teamate',
     title: 'TeaMate — Office Tea Ordering System',
-    context: 'Office utilities — private repository',
+    context: 'Office utilities — public repository',
     role: 'Full-stack development',
     featured: false,
-    categories: ['web', 'cloud'],
+    categories: ['opensource', 'web', 'cloud'],
     summary: 'Office tea-ordering and kitchen-tracking app. Staff order from their phones, and tea makers see exactly what to prepare on a live board.',
     points: [
       'Per-group order timelines: ordered, served and confirmed.',
@@ -145,7 +145,7 @@ export const projects = [
       { value: '3', label: 'User roles' },
     ],
     tech: ['React', 'Vite', 'Tailwind CSS', 'Firebase Auth', 'Firestore'],
-    repoName: 'TeaMate-Office-Tea-Counting-System',
+    repoUrl: 'https://github.com/PulasthiTharaka/TeaMate-Office-Tea-Counting-System',
   },
   {
     id: 'arana-spices',
